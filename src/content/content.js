@@ -47,7 +47,7 @@ export const content = {
           slug: "pendencia",
           category: "SaaS · CONTABILIDADE",
           description:
-            "SaaS para escritórios contábeis controlarem o que falta no mês: pedidos de documentos por cliente e competência, envio pelo link sem conta, aprovação ou devolução item a item, lembretes automáticos e exportação ZIP/CSV. No ar em produção pela Nolvaq.",
+            "SaaS para escritórios contábeis controlarem o que falta no mês: pedidos de documentos por cliente e competência, envio pelo link sem conta, aprovação ou devolução item a item, lembretes automáticos e exportação ZIP/CSV. No ar em produção.",
           caseStudy: {
             problem:
               "Escritórios contábeis precisam acompanhar quais documentos ainda faltam de cada cliente em cada competência mensal.",
@@ -71,7 +71,7 @@ export const content = {
               },
             ],
             outcome:
-              "O produto reúne pedidos mensais, envio, revisão item a item, lembretes e exportação em um fluxo que está no ar em produção pela Nolvaq.",
+              "O produto reúne pedidos mensais, envio, revisão item a item, lembretes e exportação em um fluxo que está no ar em produção.",
           },
           stack: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Railway"],
           link: "https://pendencia.site",
@@ -119,10 +119,10 @@ export const content = {
           slug: "vianova",
           category: "IDENTIDADE · BILLING",
           description:
-            "Hub de conta, identidade e cobrança da Nolvaq, a empresa que estou fundando: provedor OIDC próprio com OAuth2 e 2FA, RBAC multi-workspace e assinaturas Stripe. Todo produto novo já nasce sobre essa base. Rodou em produção e hoje é open source.",
+            "Hub de conta, identidade e cobrança com provedor OIDC próprio, OAuth2 e 2FA, RBAC multi-workspace e assinaturas Stripe. Rodou em produção e hoje é open source.",
           caseStudy: {
             problem:
-              "Os produtos da Nolvaq precisam de uma base comum para conta, identidade e cobrança.",
+              "Manter conta, identidade e cobrança em cada produto duplica trabalho.",
             approach:
               "A Vianova centraliza essas funções em um hub com provedor OIDC próprio, OAuth2, 2FA, RBAC multi-workspace e assinaturas Stripe.",
             decisions: [
@@ -143,7 +143,7 @@ export const content = {
               },
             ],
             outcome:
-              "Todo produto novo da Nolvaq já nasce sobre essa base. A Vianova rodou em produção e hoje é open source.",
+              "A Vianova rodou em produção e hoje é open source.",
           },
           stack: ["Bun", "TypeScript", "Elysia", "Stripe", "PostgreSQL", "OIDC"],
           link: "https://github.com/fabisiakeduardo/Vianova",
@@ -522,18 +522,6 @@ export const content = {
       heading: "Experiência",
       items: [
         {
-          company: "Nolvaq",
-          role: "Fundador",
-          period: "2026 → presente",
-          bullets: [
-            "Sistemas, automações e integrações sob medida para empresas, do diagnóstico à operação monitorada",
-            "Hub próprio de conta, identidade e billing (Vianova) como base de todos os produtos",
-            "Produtos SaaS em produção sob a marca, como o Pendência para escritórios contábeis",
-          ],
-          tags: ["TypeScript", "Next.js", "Bun", "PostgreSQL", "Stripe", "OIDC"],
-          links: [{ label: "nolvaq.software", url: "https://nolvaq.software" }],
-        },
-        {
           company: "Preço Local",
           role: "Software Engineer",
           period: "NOV 2025 → MAI 2026",
@@ -715,7 +703,7 @@ export const content = {
           slug: "pendencia",
           category: "SaaS · ACCOUNTING",
           description:
-            "SaaS for accounting firms to control what's still missing each month: document requests per client and period, submissions through a link with no account, per-item approval or rejection, automatic reminders and ZIP/CSV export. Live in production under Nolvaq.",
+            "SaaS for accounting firms to control what's still missing each month: document requests per client and period, submissions through a link with no account, per-item approval or rejection, automatic reminders and ZIP/CSV export. Live in production.",
           caseStudy: {
             problem:
               "Accounting firms need to track which documents are still missing from each client for each monthly period.",
@@ -739,7 +727,7 @@ export const content = {
               },
             ],
             outcome:
-              "The product brings monthly requests, submissions, item-by-item review, reminders and export into one workflow that is live in production under Nolvaq.",
+              "The product brings monthly requests, submissions, item-by-item review, reminders and export into one workflow that is live in production.",
           },
           stack: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Railway"],
           link: "https://pendencia.site",
@@ -787,10 +775,10 @@ export const content = {
           slug: "vianova",
           category: "IDENTITY · BILLING",
           description:
-            "Account, identity and billing hub for Nolvaq, the company I'm founding: own OIDC provider with OAuth2 and 2FA, multi-workspace RBAC and Stripe subscriptions. Every new product starts on top of this base. Ran in production and is now open source.",
+            "Account, identity and billing hub with a custom OIDC provider, OAuth2 and 2FA, multi-workspace RBAC and Stripe subscriptions. Ran in production and is now open source.",
           caseStudy: {
             problem:
-              "Nolvaq's products need a shared foundation for accounts, identity and billing.",
+              "Maintaining accounts, identity and billing in each product duplicates work.",
             approach:
               "Vianova centralizes these capabilities in a hub with its own OIDC provider, OAuth2, 2FA, multi-workspace RBAC and Stripe subscriptions.",
             decisions: [
@@ -811,7 +799,7 @@ export const content = {
               },
             ],
             outcome:
-              "Every new Nolvaq product starts on this foundation. Vianova ran in production and is now open source.",
+              "Vianova ran in production and is now open source.",
           },
           stack: ["Bun", "TypeScript", "Elysia", "Stripe", "PostgreSQL", "OIDC"],
           link: "https://github.com/fabisiakeduardo/Vianova",
@@ -1189,18 +1177,6 @@ export const content = {
     experience: {
       heading: "Experience",
       items: [
-        {
-          company: "Nolvaq",
-          role: "Founder",
-          period: "2026 → present",
-          bullets: [
-            "Custom systems, automations and integrations for businesses, from diagnosis to monitored operation",
-            "Own account, identity and billing hub (Vianova) as the base for every product",
-            "Live SaaS products under the brand, such as Pendência for accounting firms",
-          ],
-          tags: ["TypeScript", "Next.js", "Bun", "PostgreSQL", "Stripe", "OIDC"],
-          links: [{ label: "nolvaq.software", url: "https://nolvaq.software" }],
-        },
         {
           company: "Preço Local",
           role: "Software Engineer",
