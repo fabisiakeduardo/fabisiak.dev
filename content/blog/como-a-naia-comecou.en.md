@@ -1,29 +1,14 @@
 ---
 title: "How Naia started"
 date: "2026-07-20"
-excerpt: "In 2022 a friend needed to blast messages to groups and I built a tool for that. This year I went back to the project, started building a CRM on top of it, and founded Vianova to house it and the products that come next."
+excerpt: "How a bulk messaging tool built for a friend in 2023 turned into a full 2026 rewrite and a standalone OIDC identity platform. Why I ended up shutting down both Naia and ViaNova and publishing their code as open source."
 tags: ["Naia", "Vianova", "SaaS"]
 ---
 
-Back in 2022 a friend of mine needed to send bulk messages to a bunch of groups
-and couldn't find anything that worked the way he needed. I built him a simple
-tool: he wrote the message, picked the groups, and sent it. He used it for a
-while, and then the project sat idle.
+Naia started in 2023 as a practical favor. A friend needed a way to send bulk messages without doing everything by hand, so I built a first version. It worked well enough to pick up a few clients before I shifted my focus to independent contract work.
 
-This year I went back to that codebase. Just blasting messages had become too
-little. Anyone who works with mass messaging, the companies that live off it,
-needs more than sending. They need to know who received it, who replied, and
-what to do with that contact afterwards. So I started building a CRM on top of
-the sender. That's when the project became Naia: a WhatsApp and Telegram
-campaign platform built for messaging companies. Sending is already in
-production and the CRM is the part we're building now.
+In 2026, I came back to the idea wanting to build it properly. I rewrote Naia as a TypeScript monorepo using Bun, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ and Redis. This time I separated the API, background worker and WhatsApp/Telegram session host into distinct services, added idempotency and transactional credit debits, and wrote integration tests for the core flows.
 
-While building Naia, I ran into the same old problem: login, authentication and
-billing, which I was rebuilding from scratch for every new product. Instead of
-leaving that inside Naia, I pulled that part out and created Vianova. Vianova
-handles the login and billing that Naia uses, but it's not just that. Vianova
-is the company that will house the products, and Naia is the first of them.
-Vianova is what I'm founding.
+Because I was planning to build other SaaS tools around it, I pulled accounts, organizations, multi-tenant permissions and Stripe billing out into a separate OIDC Identity Provider called ViaNova. Naia relied on ViaNova for identity and access.
 
-The idea is that every new product is born on top of this base, without
-redoing login and billing every time. Naia is where that's being proven first.
+I deployed the 2026 version of Naia to production, and nothing happened: it did not gain users. Maintaining both projects without users made no sense, so I shut them down and open-sourced Naia and ViaNova on GitHub.

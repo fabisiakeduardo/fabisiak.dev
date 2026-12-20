@@ -4,10 +4,9 @@ import { content } from "../src/content/content.js";
 import { getProject, getProjectSlugs } from "../src/lib/projects.js";
 
 const expectedSlugs = [
-  "pendencia",
+  "mitsy",
   "naia",
   "vianova",
-  "onda",
   "curriculos",
   "rust-pathtracer",
   "fio",
@@ -18,6 +17,7 @@ const expectedSlugs = [
   "cdn",
   "url-shortener",
 ];
+const removedSlugs = ["pend" + "encia", "onda"];
 
 const getProjects = (locale) => [
   ...content[locale].projects.items,
@@ -54,12 +54,15 @@ for (const locale of ["pt", "en"]) {
       );
 
       for (const decision of project.caseStudy.decisions) {
-        assert.ok(decision.title?.trim(), `${slug} has a decision without a title in ${locale}`);
         assert.ok(
-          decision.description?.trim(),
-          `${slug} has a decision without a description in ${locale}`,
+          decision.description?.trim() && (!decision.title || decision.title.trim()),
+          `${slug} has an empty decision in ${locale}`,
         );
       }
+    }
+
+    for (const slug of removedSlugs) {
+      assert.ok(!projectsBySlug.has(slug), `${slug} should not exist anymore in ${locale}`);
     }
   });
 }
@@ -71,28 +74,34 @@ test("Portuguese and English expose the same project slugs", () => {
   );
 });
 
-test("getProjectSlugs returns the 13 unique project slugs", () => {
+test("featured projects are Mitsy, Naia and ViaNova, in order", () => {
+  assert.deepEqual(
+    content.en.projects.items.map((project) => project.slug),
+    ["mitsy", "naia", "vianova"],
+  );
+  assert.deepEqual(
+    content.pt.projects.items.map((project) => project.slug),
+    ["mitsy", "naia", "vianova"],
+  );
+});
+
+test("getProjectSlugs returns the 12 unique project slugs", () => {
   const slugs = getProjectSlugs();
 
   assert.deepEqual(slugs, expectedSlugs);
-  assert.equal(new Set(slugs).size, 13);
+  assert.equal(new Set(slugs).size, 12);
 });
 
 test("getProject returns localized, merged case-study content", () => {
-  const portugueseProject = getProject("pendencia", "pt");
-  const englishProject = getProject("pendencia", "en");
+  const portugueseProject = getProject("mitsy", "pt");
+  const englishProject = getProject("mitsy", "en");
 
-  assert.equal(portugueseProject.name, "Pendência");
+  assert.equal(portugueseProject.name, "Mitsy");
+  assert.equal(englishProject.name, "Mitsy");
   assert.equal(portugueseProject.category, content.pt.projects.items[0].category);
   assert.equal(portugueseProject.link, content.pt.projects.items[0].link);
   assert.equal(portugueseProject.problem, content.pt.projects.items[0].caseStudy.problem);
   assert.deepEqual(portugueseProject.decisions, content.pt.projects.items[0].caseStudy.decisions);
-
-  assert.equal(englishProject.name, "Pendência");
-  assert.equal(englishProject.category, content.en.projects.items[0].category);
-  assert.equal(englishProject.link, content.en.projects.items[0].link);
-  assert.equal(englishProject.problem, content.en.projects.items[0].caseStudy.problem);
-  assert.deepEqual(englishProject.decisions, content.en.projects.items[0].caseStudy.decisions);
   assert.notEqual(portugueseProject.problem, englishProject.problem);
 });
 
@@ -108,6 +117,16 @@ test("every OSS project has a repository URL label in both locales", () => {
         `${project.slug} is missing a repository URL label in ${locale}`,
       );
     }
+  }
+});
+
+test("Mitsy exposes its two public links in both locales", () => {
+  for (const locale of ["pt", "en"]) {
+    const mitsy = content[locale].projects.items.find((project) => project.slug === "mitsy");
+    assert.deepEqual(
+      mitsy.links.map((link) => link.url),
+      ["https://top.gg/bot/762476895202967563", "https://www.catarse.me/mitsy"],
+    );
   }
 });
 

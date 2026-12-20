@@ -1,29 +1,14 @@
 ---
 title: "Como a Naia começou"
 date: "2026-07-20"
-excerpt: "Em 2022 um amigo precisava disparar mensagem em massa para grupos e eu montei uma ferramenta para isso. Esse ano voltei ao projeto, comecei a construir um CRM em cima e fundei a Vianova para abrigar ele e os próximos produtos."
+excerpt: "Como uma ferramenta de disparos criada para um amigo em 2023 virou uma reescrita completa em 2026 e uma plataforma própria de identidade OIDC. Por que decidi encerrar a Naia e a ViaNova e abrir o código dos dois projetos."
 tags: ["Naia", "Vianova", "SaaS"]
 ---
 
-Em 2022 um amigo meu precisava disparar mensagem em massa para vários grupos e
-não achava nada que resolvesse do jeito que ele precisava. Montei uma ferramenta
-simples para isso: ele escrevia a mensagem, escolhia os grupos e enviava. Ele
-usou por um tempo e depois o projeto ficou parado.
+A Naia começou em 2023 como um projeto prático para um amigo que precisava fazer disparos em massa sem depender de processo manual. Construí uma primeira versão que chegou a atender alguns clientes, antes de passar a focar nos meus projetos por contrato.
 
-Esse ano eu voltei àquele código. Só disparar mensagem tinha ficado pouco. Quem
-trabalha com disparo em massa, as empresas que vivem disso, precisa de mais do
-que enviar. Precisa saber quem recebeu, quem respondeu e o que fazer com aquele
-contato depois. Então comecei a construir um CRM em cima do disparo. Foi aí que
-o projeto virou a Naia: uma plataforma de campanhas de WhatsApp e Telegram feita
-para empresas de disparo. O envio já está em produção e o CRM é a parte que
-estamos construindo agora.
+Em 2026, voltei à ideia com vontade de refazer tudo com mais estrutura. Reescrevi a Naia em um monorepo TypeScript com Bun, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ e Redis. Dessa vez, separei API, worker e session host do WhatsApp e Telegram em serviços distintos, implementei idempotência e débito transacional de créditos e adicionei testes de integração nos fluxos principais.
 
-Enquanto montava a Naia, esbarrei no mesmo problema de sempre: login,
-autenticação e cobrança, que eu refazia do zero a cada produto novo. Em vez de
-deixar isso dentro da Naia, tirei essa parte para fora e criei a Vianova. A
-Vianova cuida do login e do pagamento que a Naia usa, mas ela não é só isso. A
-Vianova é a empresa que vai abrigar os produtos, e a Naia é o primeiro deles. É
-a Vianova que eu estou fundando.
+Como eu planejava criar outros produtos SaaS em seguida, extraí contas, organizações, permissões multi-tenant e cobrança com Stripe para uma plataforma separada de identidade OIDC chamada ViaNova, que passou a sustentar o acesso da Naia.
 
-A ideia é que cada produto novo já nasça sobre essa base, sem refazer login e
-cobrança toda vez. A Naia é onde isso está sendo provado primeiro.
+Coloquei a versão de 2026 da Naia em produção, mas ela não conquistou usuários. Manter os dois projetos sem usuários não fazia sentido, então decidi encerrar ambos e publicar o código da Naia e da ViaNova como open source no GitHub.

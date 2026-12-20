@@ -1,345 +1,371 @@
 export const content = {
   pt: {
     nav: {
+      about: "Sobre",
       projects: "Projetos",
+      security: "Segurança",
       experience: "Experiência",
       stack: "Stack",
-      about: "Sobre",
       blog: "Blog",
       contact: "Contato",
       skip: "pular para o conteúdo",
+      label: "navegação principal",
+      menu: "abrir menu",
+      close: "fechar menu"
     },
     hero: {
-      command: "$ whoami",
       name: "Eduardo Fabisiak",
-      role: "engenheiro de software backend e full-stack, do Rio Grande do Sul, Brasil.",
+      role:
+        "Engenheiro de software focado em backend, desenvolvendo APIs REST, fluxos de pagamento, filas assíncronas e infraestrutura em produção com Node.js, TypeScript e PostgreSQL.",
+      ctaPrimary: "Ver os projetos",
+      dragHint: "arraste pra girar",
       facts: [
         { label: "cargo", value: "Engenheiro de Software Backend" },
         { label: "local", value: "Rio Grande do Sul, Brasil" },
         { label: "fuso", value: "America/Sao_Paulo" },
-        { label: "experiência", value: "4+ anos" },
-        { label: "idiomas", value: "Português (nativo), Inglês (profissional)" },
+        { label: "experiência", value: "3 anos" },
+        { label: "idiomas", value: "Português (nativo), Inglês (profissional)" }
+      ]
+    },
+    meta: {
+      title: "Eduardo Enrique Fabisiak",
+      description:
+        "Eduardo Enrique Fabisiak, engenheiro de software focado em backend. Node.js, TypeScript, PostgreSQL, Redis, AWS e Docker. Trabalho remoto."
+    },
+    terminal: {
+      host: "guest@fabisiak.dev",
+      path: "~",
+      welcome: "shell remota de fabisiak.dev. digita `help`.",
+      placeholder: "digita um comando",
+      quick: ["help", "whoami", "ls", "cat naia", "shield", "impact"],
+      notFound: "comando não encontrado: {cmd}. tenta `help`.",
+      helpTitle: "comandos disponíveis",
+      help: [
+        ["whoami", "quem sou eu"],
+        ["ls", "lista os projetos"],
+        ["cat <nome>", "resumo e stack de um projeto"],
+        ["open <nome>", "abre o estudo de caso"],
+        ["cd <seção>", "rola até uma seção da página"],
+        ["shield", "estado do escudo"],
+        ["impact", "dispara matéria no disco de acreção"],
+        ["spin", "acelera a rotação do disco"],
+        ["neofetch", "mostra a stack"],
+        ["contact", "e-mail e redes"],
+        ["lang pt|en", "troca o idioma"],
+        ["history", "histórico da sessão"],
+        ["clear", "limpa a tela"]
       ],
-      links: [
-        { label: "github", value: "github.com/fabisiakeduardo", url: "https://github.com/fabisiakeduardo" },
-        { label: "linkedin", value: "/in/eduardofabisiak", url: "https://www.linkedin.com/in/eduardofabisiak" },
-        { label: "email", value: "eduardofabisiak@proton.me", url: "mailto:eduardofabisiak@proton.me" },
+      whoami: [
+        "eduardo fabisiak",
+        "engenheiro de software focado em backend",
+        "rio grande do sul, brasil. 3 anos de experiência."
       ],
-      ctaPrimary: "Ver projetos",
-      ctaSecondary: "Falar comigo",
+      lsDir: "projetos/",
+      lsHint: "clique em um projeto ou digite `cat <nome>` / `open <nome>`",
+      openMissing: "qual projeto? `open naia`, por exemplo",
+      openUnknown: "não achei esse projeto",
+      catMissing: "qual projeto? `cat mitsy`, por exemplo",
+      cdUsage: "seções: about, projects, security, experience, stack, blog, contact",
+      cdOk: "indo para #{section}",
+      cdUnknown: "seção não encontrada: {section}",
+      spinOk: "impulso orbital aplicado.",
+      historyEmpty: "nenhum comando executado ainda.",
+      shield: "escudo: nominal",
+      shieldCount: "{count} impactos absorvidos nesta sessão",
+      shieldStudying: "estudando: segurança ofensiva e pentesting",
+      impact: ["objeto na rota de colisão", "defletido. o escudo aguentou o tranco."],
+      contactTitle: "contato",
+      langOk: "idioma trocado para português",
+      langUsage: "uso: lang pt | lang en",
+      sudoDenied: "você não está no arquivo sudoers. esse incidente será reportado.",
+      sudoGranted: ["permissão concedida", "abrindo seu e-mail"],
+      sudoNiceTry: "boa tentativa.",
+      neofetchRole: "cargo",
+      neofetchBase: "base",
+      role: "engenheiro de backend",
+      base: "rio grande do sul, brasil"
     },
     projects: {
       heading: "Projetos",
-      intro:
-        "Produtos próprios construídos de ponta a ponta, do modelo de dados ao deploy.",
+      intro: "Produtos próprios construídos de ponta a ponta, do modelo de dados ao deploy.",
       caseStudyCta: "Ler estudo de caso",
       projectsPath: "~/projects",
       backToProjects: "Voltar aos projetos",
-      caseStudyLabels: {
-        problem: "Problema",
-        approach: "Abordagem",
-        decisions: "Decisões",
-        outcome: "Resultado",
-      },
+      contentsLabel: "conteúdo do estudo de caso",
+      stackLabel: "stack",
+      caseStudyLabels: { problem: "Problema", approach: "Abordagem", decisions: "Decisões", outcome: "Resultado" },
       items: [
         {
-          name: "Pendência",
-          slug: "pendencia",
-          category: "SaaS · CONTABILIDADE",
+          name: "Mitsy",
+          slug: "mitsy",
+          category: "DISCORD · COMUNIDADE",
           description:
-            "SaaS para escritórios contábeis controlarem o que falta no mês: pedidos de documentos por cliente e competência, envio pelo link sem conta, aprovação ou devolução item a item, lembretes automáticos e exportação ZIP/CSV. No ar em produção.",
+            "Bot de gerenciamento de comunidades no Discord com dashboard web em Vue.js que passou de 1.000 servidores e recebeu verificação oficial do Discord. Desenvolvido entre 2020 e 2023, evoluindo de Java para TypeScript com biblioteca própria de slash commands e PostgreSQL.",
           caseStudy: {
             problem:
-              "Escritórios contábeis precisam acompanhar quais documentos ainda faltam de cada cliente em cada competência mensal.",
+              "Comunidades no Discord precisavam reunir moderação, configuração por servidor, perfis, badges, diversão e economia virtual em um só bot, com um dashboard web para facilitar o gerenciamento.",
             approach:
-              "O Pendência organiza pedidos mensais por cliente e competência, permite o envio por link sem exigir uma conta e reúne a revisão dos itens, os lembretes e a exportação.",
+              "Construí e evoluí o bot e o painel em Vue.js ao longo de três anos, colaborando com uma comunidade de mais de 100 pessoas, mais de 10 moderadores, artistas e outro desenvolvedor. Conforme o uso cresceu, refiz a base técnica para manter a evolução sustentável.",
             decisions: [
               {
-                title: "Organizar por cliente e competência",
                 description:
-                  "Cada pedido representa os documentos esperados de um cliente em um período mensal.",
+                  "Evoluí a base de código em três etapas, saindo de Java para JavaScript com Discord.js e depois para TypeScript com Eris, buscando mais controle e segurança de tipos."
               },
+              { description: "Criei uma biblioteca própria de slash commands diretamente sobre o Eris." },
               {
-                title: "Permitir envio sem conta",
                 description:
-                  "O cliente envia documentos pelo link do pedido sem precisar criar uma conta.",
-              },
-              {
-                title: "Revisar e exportar por pedido",
-                description:
-                  "Cada item pode ser aprovado ou devolvido, com lembretes automáticos e exportação ZIP ou CSV.",
-              },
+                  "Migrei o banco de dados de MongoDB para PostgreSQL para organizar configurações por servidor, perfis, badges e economia virtual."
+              }
             ],
             outcome:
-              "O produto reúne pedidos mensais, envio, revisão item a item, lembretes e exportação em um fluxo que está no ar em produção.",
+              "O Mitsy passou de 1.000 servidores e obteve a verificação oficial do Discord. Teve apoio inicial de 5 pessoas no Catarse e depois um plano premium, até ser encerrado em 2023 porque a receita não cobria os custos de operação."
           },
-          stack: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Railway"],
-          link: "https://pendencia.site",
-          linkLabel: "pendencia.site",
-          motif: "ledger",
+          stack: ["TypeScript", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
+          links: [
+            { label: "top.gg/bot/762476895202967563", url: "https://top.gg/bot/762476895202967563" },
+            { label: "catarse.me/mitsy", url: "https://www.catarse.me/mitsy" }
+          ],
+          motif: "field"
         },
         {
           name: "Naia",
           slug: "naia",
-          category: "SaaS · MENSAGERIA",
           description:
-            "Plataforma multitenant de campanhas em massa no WhatsApp e Telegram, com 98%+ de entregabilidade, ritmo de envio, webhooks, retry e acompanhamento em tempo real. Rodou em produção atendendo clientes reais e hoje é open source.",
+            "Plataforma open source multi-tenant para campanhas, agendamento, segmentação de contatos, automações e créditos no WhatsApp e Telegram. Desenvolvida em 2026 em monorepo TypeScript com Bun, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ e Redis.",
           caseStudy: {
             problem:
-              "Campanhas em massa no WhatsApp e Telegram precisam de acompanhamento de envio, sem perder o controle sobre o ritmo das mensagens e as tentativas.",
+              "Depois de criar uma primeira versão de disparos em massa em 2023 que atendeu alguns clientes, quis refazer o produto com mais estrutura para suportar campanhas multi-tenant no WhatsApp e Telegram com filas confiáveis, sessões isoladas e cobrança exata de créditos.",
             approach:
-              "A Naia oferece uma plataforma multitenant de campanhas com ritmo de envio, webhooks, novas tentativas e acompanhamento em tempo real.",
+              "Organizei a reescrita de 2026 em um monorepo TypeScript com Bun, Turborepo, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ, Redis, MinIO/S3, Baileys, GramJS e Docker, integrado ao ViaNova para identidade e acesso.",
             decisions: [
               {
-                title: "Atender dois canais de mensagem",
                 description:
-                  "As campanhas podem ser feitas pelo WhatsApp e pelo Telegram na mesma plataforma.",
+                  "Separei API, worker e session host em serviços distintos para isolar as conexões persistentes de WhatsApp e Telegram do tráfego HTTP e do processamento das filas."
               },
               {
-                title: "Controlar o envio",
                 description:
-                  "O ritmo de envio, os webhooks e as novas tentativas fazem parte do fluxo de campanha.",
+                  "Implementei entrega at-least-once com idempotência, recuperação de tarefas e débito de créditos na mesma transação do banco para evitar cobranças duplicadas ou perda de estado."
               },
               {
-                title: "Acompanhar as campanhas em tempo real",
                 description:
-                  "A plataforma mostra o andamento dos envios e registra entregabilidade de 98%+.",
-              },
+                  "Incluí testes de integração no monorepo para validar o fluxo de campanhas, filas e transações do banco."
+              }
             ],
             outcome:
-              "A plataforma rodou em produção atendendo clientes reais e hoje é open source.",
+              "A versão de 2026 rodou em produção sem conquistar usuários, então decidi encerrar o projeto e abrir o código completo no GitHub em github.com/fabisiakeduardo/Naia."
           },
-          stack: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Docker"],
+          stack: [
+            "Bun",
+            "Elysia",
+            "TypeScript",
+            "React",
+            "TanStack Start",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "BullMQ",
+            "Redis",
+            "Docker"
+          ],
           link: "https://github.com/fabisiakeduardo/Naia",
           linkLabel: "github.com/fabisiakeduardo/Naia",
           motif: "broadcast",
+          category: "SaaS · MENSAGERIA"
         },
         {
-          name: "Vianova",
+          name: "ViaNova",
           slug: "vianova",
-          category: "IDENTIDADE · BILLING",
           description:
-            "Hub de conta, identidade e cobrança com provedor OIDC próprio, OAuth2 e 2FA, RBAC multi-workspace e assinaturas Stripe. Rodou em produção e hoje é open source.",
+            "Plataforma open source central de identidade OIDC e acesso multi-tenant criada para sustentar a camada de autenticação e cobrança da Naia e de outros produtos SaaS planejados. Feita em TypeScript com Bun, Elysia, TanStack Start, React, PostgreSQL, Drizzle ORM, BullMQ, MinIO, Stripe e Docker.",
           caseStudy: {
             problem:
-              "Manter conta, identidade e cobrança em cada produto duplica trabalho.",
+              "Repetir cadastro, permissões por organização e cobrança em cada produto SaaS planejado gera código duplicado de autenticação e regras inconsistentes entre tenants.",
             approach:
-              "A Vianova centraliza essas funções em um hub com provedor OIDC próprio, OAuth2, 2FA, RBAC multi-workspace e assinaturas Stripe.",
+              "Projetei o ViaNova em 2026 como núcleo central de identidade e acesso em um monorepo TypeScript com Bun, Elysia, TanStack Start, React, PostgreSQL, Drizzle ORM, BullMQ, MinIO, Stripe e Docker, atendendo a autenticação e autorização da Naia.",
             decisions: [
               {
-                title: "Centralizar identidade e conta",
                 description:
-                  "A base usa um provedor OIDC próprio com OAuth2 e autenticação de dois fatores.",
+                  "Implementei um Identity Provider OIDC completo com Authorization Code Flow, JWT, JWKS, introspecção de token, 2FA e gestão de sessões."
               },
               {
-                title: "Separar acesso por workspace",
                 description:
-                  "O RBAC multi-workspace organiza as permissões entre os espaços de trabalho.",
+                  "Modelei usuários, organizações e permissões separadas por produto, aplicação e tenant, com tokens de serviço com escopos para chamadas entre serviços."
               },
               {
-                title: "Incluir assinaturas na mesma base",
                 description:
-                  "As assinaturas Stripe fazem parte do hub de conta, identidade e cobrança.",
-              },
+                  "Centralizei autenticação interna, envio de e-mails e cobrança com Stripe em um único serviço para evitar reimplementar assinaturas em cada produto."
+              }
             ],
             outcome:
-              "A Vianova rodou em produção e hoje é open source.",
+              "O ViaNova serviu como camada de identidade e acesso da Naia. Ao encerrar o projeto de 2026 sem clientes externos, publiquei o repositório como open source em github.com/fabisiakeduardo/ViaNova."
           },
-          stack: ["Bun", "TypeScript", "Elysia", "Stripe", "PostgreSQL", "OIDC"],
-          link: "https://github.com/fabisiakeduardo/Vianova",
-          linkLabel: "github.com/fabisiakeduardo/Vianova",
+          stack: [
+            "Bun",
+            "Elysia",
+            "TypeScript",
+            "TanStack Start",
+            "React",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "BullMQ",
+            "OIDC",
+            "Stripe",
+            "Docker"
+          ],
+          link: "https://github.com/fabisiakeduardo/ViaNova",
+          linkLabel: "github.com/fabisiakeduardo/ViaNova",
           motif: "orbit",
-        },
-        {
-          name: "Onda",
-          slug: "onda",
-          category: "SELF-HOSTED · VOZ & CHAT",
-          description:
-            "Alternativa ao Discord em que a comunidade roda no servidor da própria pessoa: voz, vídeo, texto, histórico e moderação ficam 100% com quem hospeda, mesmo atrás de CGNAT. A Onda só guarda a identidade, que viaja entre servidores.",
-          caseStudy: {
-            problem:
-              "Uma comunidade precisa reunir voz, vídeo, texto, histórico e moderação em seu próprio servidor sem perder a identidade entre servidores.",
-            approach:
-              "A Onda propõe uma alternativa ao Discord em que a comunidade roda no servidor de quem hospeda, enquanto a identidade pode viajar entre servidores.",
-            decisions: [
-              {
-                title: "Manter a comunidade no servidor de quem hospeda",
-                description:
-                  "Voz, vídeo, texto, histórico e moderação ficam com a pessoa que hospeda a comunidade.",
-              },
-              {
-                title: "Separar identidade do servidor",
-                description:
-                  "A proposta mantém a identidade na Onda para que ela viaje entre servidores.",
-              },
-              {
-                title: "Considerar conexões atrás de CGNAT",
-                description:
-                  "A descrição atual apresenta a proposta como utilizável mesmo atrás de CGNAT.",
-              },
-            ],
-            outcome:
-              "A proposta descrita mantém a comunidade e seu conteúdo no servidor de quem hospeda, com identidade que viaja entre servidores.",
-          },
-          stack: [],
-          link: "https://ondachat.app",
-          linkLabel: "ondachat.app",
-          motif: "field",
-        },
-        {
-          name: "Currículos",
-          slug: "curriculos",
-          category: "IA · PRODUTIVIDADE",
-          description:
-            "App Rails que gera currículos sob medida para cada vaga: extrai keywords da descrição, pontua o match e reescreve resumo e bullets. Assistente de chat, importação de PDF do LinkedIn e IA multi-provider (Ollama, OpenAI, Anthropic, Gemini).",
-          caseStudy: {
-            problem:
-              "Um currículo precisa destacar a correspondência entre a experiência apresentada e os requisitos de cada vaga.",
-            approach:
-              "O app extrai palavras-chave da descrição da vaga, pontua a correspondência e reescreve o resumo e os bullets do currículo.",
-            decisions: [
-              {
-                title: "Usar a descrição da vaga como referência",
-                description:
-                  "A extração de palavras-chave e a pontuação do match partem do texto da oportunidade.",
-              },
-              {
-                title: "Adaptar o conteúdo do currículo",
-                description:
-                  "O resumo e os bullets são reescritos para cada vaga, com apoio de um assistente de chat.",
-              },
-              {
-                title: "Oferecer importação e provedores de IA",
-                description:
-                  "O app importa PDF do LinkedIn e oferece Ollama, OpenAI, Anthropic e Gemini.",
-              },
-            ],
-            outcome:
-              "O app gera currículos ajustados a cada vaga e reúne análise de correspondência, reescrita, chat e importação de PDF do LinkedIn.",
-          },
-          stack: ["Rails 8", "SQLite", "Hotwire", "Stimulus", "LLM"],
-          link: "https://github.com/fabisiakeduardo/curriculos",
-          linkLabel: "github.com/fabisiakeduardo/curriculos",
-          motif: "flux",
-        },
-        {
-          name: "rust-pathtracer",
-          slug: "rust-pathtracer",
-          category: "RUST · GRÁFICOS",
-          description:
-            "Path tracer Monte Carlo em Rust com dois backends: CPU paralela com rayon e BVH, e GPU em tempo real sobre compute shaders OpenGL 4.3 com acumulação progressiva. Materiais lambertianos, metálicos e dielétricos, profundidade de campo e câmera livre interativa.",
-          caseStudy: {
-            problem:
-              "Explorar path tracing Monte Carlo em Rust tanto para renderização paralela em CPU quanto para visualização interativa em GPU.",
-            approach:
-              "O projeto oferece um backend de CPU com rayon e BVH e um backend de GPU em compute shaders OpenGL 4.3 com acumulação progressiva.",
-            decisions: [
-              {
-                title: "Manter dois backends de renderização",
-                description:
-                  "A CPU produz renderizações paralelas, enquanto a GPU oferece um path tracer interativo.",
-              },
-              {
-                title: "Acelerar a renderização em CPU",
-                description:
-                  "O backend de CPU combina paralelismo com rayon e uma BVH.",
-              },
-              {
-                title: "Acumular amostras progressivamente na GPU",
-                description:
-                  "O backend OpenGL 4.3 usa compute shaders e acumulação progressiva, com câmera livre interativa.",
-              },
-            ],
-            outcome:
-              "O projeto reúne renderização por CPU e GPU, materiais lambertianos, metálicos e dielétricos e profundidade de campo.",
-          },
-          stack: ["Rust", "OpenGL", "GLSL", "Rayon", "BVH"],
-          link: "https://github.com/fabisiakeduardo/rust-pathtracer",
-          linkLabel: "github.com/fabisiakeduardo/rust-pathtracer",
-          motif: "trace",
-        },
-        {
-          name: "fio",
-          slug: "fio",
-          category: "LINUX · ÁUDIO",
-          description:
-            "Patchbay virtual de áudio para Linux com PipeWire e PulseAudio. Cria dispositivos virtuais, conecta aplicativos e microfones por regras salvas e restaura configurações quando o estado do servidor diverge.",
-          caseStudy: {
-            problem:
-              "Configurar manualmente dispositivos e rotas de áudio com pactl exige repetir comandos para montar uma configuração que deveria continuar disponível.",
-            approach:
-              "fio cria dispositivos virtuais e salva rotas entre aplicativos, microfones e dispositivos por regras, reconciliando a configuração desejada com o servidor de áudio.",
-            decisions: [
-              {
-                title: "Usar a API de compatibilidade PulseAudio",
-                description:
-                  "O backend usa libpulse-binding, funcionando com PipeWire por meio de pipewire-pulse sem código específico de PipeWire.",
-              },
-              {
-                title: "Separar estado desejado e execução",
-                description:
-                  "A configuração persistida e o planejamento puro de ações ficam separados da camada que executa operações no servidor.",
-              },
-              {
-                title: "Detectar e corrigir divergências",
-                description:
-                  "fio identifica dispositivos, rotas ou links que deixaram de corresponder à configuração salva e oferece restauração.",
-              },
-            ],
-            outcome:
-              "Rotas salvas podem ser reaplicadas e regras para aplicativos também valem para streams que aparecem depois, sem repetir os comandos pactl manualmente.",
-          },
-          stack: ["Rust", "SvelteKit", "TypeScript", "Tauri", "PipeWire"],
-          link: "https://github.com/fabisiakeduardo/fio",
-          linkLabel: "github.com/fabisiakeduardo/fio",
-          motif: "broadcast",
-        },
-        {
-          name: "AImongUS",
-          slug: "aimongus",
-          category: "ELIXIR · AGENTES",
-          description:
-            "Partidas de dedução social entre agentes LLM, acompanhadas ao vivo no navegador. Cada peão tem seu próprio GenServer, consulta uma visão limitada do jogo e age sobre um motor autoritativo; partidas podem ser gravadas e reproduzidas.",
-          caseStudy: {
-            problem:
-              "Agentes de IA precisam jogar uma partida de dedução social com visões individuais, regras consistentes e uma experiência que permita acompanhar a partida.",
-            approach:
-              "Cada agente roda em seu próprio GenServer, consulta uma visão filtrada do motor de jogo autoritativo e envia intenções validadas pelas regras. A partida é acompanhada em uma interface Phoenix LiveView com Three.js.",
-            decisions: [
-              {
-                title: "Executar um processo por agente",
-                description:
-                  "Cada peão é um GenServer supervisionado pelo OTP e consulta o estado do jogo.",
-              },
-              {
-                title: "Limitar o que cada agente pode observar",
-                description:
-                  "A visão enviada ao prompt contém apenas o que aquele agente poderia observar na partida.",
-              },
-              {
-                title: "Validar intenções no motor de jogo",
-                description:
-                  "Movimentos, tarefas, eliminações, falas e votos passam por validação de regras no servidor.",
-              },
-              {
-                title: "Gravar partidas e oferecer um adaptador local",
-                description:
-                  "Partidas são gravadas como JSONL e o adaptador stub permite jogar localmente sem chaves de API.",
-              },
-            ],
-            outcome:
-              "As partidas podem ser assistidas ao vivo no navegador e reproduzidas depois; o adaptador stub executa agentes roteirizados localmente sem custo de API.",
-          },
-          stack: ["Elixir", "Phoenix LiveView", "OTP", "Three.js"],
-          link: "https://github.com/fabisiakeduardo/aimongus",
-          linkLabel: "github.com/fabisiakeduardo/aimongus",
-          motif: "orbit",
-        },
+          category: "IDENTIDADE · BILLING"
+        }
       ],
       oss: {
         heading: "Open source",
         intro: "Ferramentas que construí pra mim e publiquei pra qualquer um usar.",
         items: [
+          {
+            name: "Currículos",
+            slug: "curriculos",
+            category: "IA · PRODUTIVIDADE",
+            description:
+              "App Rails que gera currículos sob medida para cada vaga: extrai keywords da descrição, pontua o match e reescreve resumo e bullets. Assistente de chat, importação de PDF do LinkedIn e IA multi-provider (Ollama, OpenAI, Anthropic, Gemini).",
+            caseStudy: {
+              problem:
+                "Um currículo precisa destacar a correspondência entre a experiência apresentada e os requisitos de cada vaga.",
+              approach:
+                "O app extrai palavras-chave da descrição da vaga, pontua a correspondência e reescreve o resumo e os bullets do currículo.",
+              decisions: [
+                {
+                  title: "Usar a descrição da vaga como referência",
+                  description: "A extração de palavras-chave e a pontuação do match partem do texto da oportunidade."
+                },
+                {
+                  title: "Adaptar o conteúdo do currículo",
+                  description:
+                    "O resumo e os bullets são reescritos para cada vaga, com apoio de um assistente de chat."
+                },
+                {
+                  title: "Oferecer importação e provedores de IA",
+                  description: "O app importa PDF do LinkedIn e oferece Ollama, OpenAI, Anthropic e Gemini."
+                }
+              ],
+              outcome:
+                "O app gera currículos ajustados a cada vaga e reúne análise de correspondência, reescrita, chat e importação de PDF do LinkedIn."
+            },
+            stack: ["Rails 8", "SQLite", "Hotwire", "Stimulus", "LLM"],
+            link: "https://github.com/fabisiakeduardo/curriculos",
+            linkLabel: "github.com/fabisiakeduardo/curriculos",
+            motif: "flux"
+          },
+          {
+            name: "rust-pathtracer",
+            slug: "rust-pathtracer",
+            category: "RUST · GRÁFICOS",
+            description:
+              "Path tracer Monte Carlo em Rust com dois backends: CPU paralela com rayon e BVH, e GPU em tempo real sobre compute shaders OpenGL 4.3 com acumulação progressiva. Materiais lambertianos, metálicos e dielétricos, profundidade de campo e câmera livre interativa.",
+            caseStudy: {
+              problem:
+                "Explorar path tracing Monte Carlo em Rust tanto para renderização paralela em CPU quanto para visualização interativa em GPU.",
+              approach:
+                "O projeto oferece um backend de CPU com rayon e BVH e um backend de GPU em compute shaders OpenGL 4.3 com acumulação progressiva.",
+              decisions: [
+                {
+                  title: "Manter dois backends de renderização",
+                  description:
+                    "A CPU produz renderizações paralelas, enquanto a GPU oferece um path tracer interativo."
+                },
+                {
+                  title: "Acelerar a renderização em CPU",
+                  description: "O backend de CPU combina paralelismo com rayon e uma BVH."
+                },
+                {
+                  title: "Acumular amostras progressivamente na GPU",
+                  description:
+                    "O backend OpenGL 4.3 usa compute shaders e acumulação progressiva, com câmera livre interativa."
+                }
+              ],
+              outcome:
+                "O projeto reúne renderização por CPU e GPU, materiais lambertianos, metálicos e dielétricos e profundidade de campo."
+            },
+            stack: ["Rust", "OpenGL", "GLSL", "Rayon", "BVH"],
+            link: "https://github.com/fabisiakeduardo/rust-pathtracer",
+            linkLabel: "github.com/fabisiakeduardo/rust-pathtracer",
+            motif: "trace"
+          },
+          {
+            name: "fio",
+            slug: "fio",
+            category: "LINUX · ÁUDIO",
+            description:
+              "Patchbay virtual de áudio para Linux com PipeWire e PulseAudio. Cria dispositivos virtuais, conecta aplicativos e microfones por regras salvas e restaura configurações quando o estado do servidor diverge.",
+            caseStudy: {
+              problem:
+                "Configurar manualmente dispositivos e rotas de áudio com pactl exige repetir comandos para montar uma configuração que deveria continuar disponível.",
+              approach:
+                "fio cria dispositivos virtuais e salva rotas entre aplicativos, microfones e dispositivos por regras, reconciliando a configuração desejada com o servidor de áudio.",
+              decisions: [
+                {
+                  title: "Usar a API de compatibilidade PulseAudio",
+                  description:
+                    "O backend usa libpulse-binding, funcionando com PipeWire por meio de pipewire-pulse sem código específico de PipeWire."
+                },
+                {
+                  title: "Separar estado desejado e execução",
+                  description:
+                    "A configuração persistida e o planejamento puro de ações ficam separados da camada que executa operações no servidor."
+                },
+                {
+                  title: "Detectar e corrigir divergências",
+                  description:
+                    "fio identifica dispositivos, rotas ou links que deixaram de corresponder à configuração salva e oferece restauração."
+                }
+              ],
+              outcome:
+                "Rotas salvas podem ser reaplicadas e regras para aplicativos também valem para streams que aparecem depois, sem repetir os comandos pactl manualmente."
+            },
+            stack: ["Rust", "SvelteKit", "TypeScript", "Tauri", "PipeWire"],
+            link: "https://github.com/fabisiakeduardo/fio",
+            linkLabel: "github.com/fabisiakeduardo/fio",
+            motif: "audio"
+          },
+          {
+            name: "AImongUS",
+            slug: "aimongus",
+            category: "ELIXIR · AGENTES",
+            description:
+              "Partidas de dedução social entre agentes LLM, acompanhadas ao vivo no navegador. Cada peão tem seu próprio GenServer, consulta uma visão limitada do jogo e age sobre um motor autoritativo; partidas podem ser gravadas e reproduzidas.",
+            caseStudy: {
+              problem:
+                "Agentes de IA precisam jogar uma partida de dedução social com visões individuais, regras consistentes e uma experiência que permita acompanhar a partida.",
+              approach:
+                "Cada agente roda em seu próprio GenServer, consulta uma visão filtrada do motor de jogo autoritativo e envia intenções validadas pelas regras. A partida é acompanhada em uma interface Phoenix LiveView com Three.js.",
+              decisions: [
+                {
+                  title: "Executar um processo por agente",
+                  description: "Cada peão é um GenServer supervisionado pelo OTP e consulta o estado do jogo."
+                },
+                {
+                  title: "Limitar o que cada agente pode observar",
+                  description:
+                    "A visão enviada ao prompt contém apenas o que aquele agente poderia observar na partida."
+                },
+                {
+                  title: "Validar intenções no motor de jogo",
+                  description:
+                    "Movimentos, tarefas, eliminações, falas e votos passam por validação de regras no servidor."
+                },
+                {
+                  title: "Gravar partidas e oferecer um adaptador local",
+                  description:
+                    "Partidas são gravadas como JSONL e o adaptador stub permite jogar localmente sem chaves de API."
+                }
+              ],
+              outcome:
+                "As partidas podem ser assistidas ao vivo no navegador e reproduzidas depois; o adaptador stub executa agentes roteirizados localmente sem custo de API."
+            },
+            stack: ["Elixir", "Phoenix LiveView", "OTP", "Three.js"],
+            link: "https://github.com/fabisiakeduardo/aimongus",
+            linkLabel: "github.com/fabisiakeduardo/aimongus",
+            motif: "agents"
+          },
           {
             name: "AnonDrop",
             slug: "anondrop",
@@ -355,25 +381,23 @@ export const content = {
                 {
                   title: "Compartilhar por token",
                   description:
-                    "O acesso anônimo é baseado em tokens, sem exigir uma conta para compartilhar arquivos.",
+                    "O acesso anônimo é baseado em tokens, sem exigir uma conta para compartilhar arquivos."
                 },
                 {
                   title: "Editar texto e código no navegador",
-                  description:
-                    "Reverb e Monaco dão suporte à edição colaborativa diretamente no navegador.",
+                  description: "Reverb e Monaco dão suporte à edição colaborativa diretamente no navegador."
                 },
                 {
                   title: "Manter histórico de versões",
-                  description:
-                    "O histórico permite consultar versões anteriores do conteúdo compartilhado.",
-                },
+                  description: "O histórico permite consultar versões anteriores do conteúdo compartilhado."
+                }
               ],
               outcome:
-                "O projeto reúne compartilhamento anônimo, edição colaborativa no navegador e histórico de versões em uma ferramenta.",
+                "O projeto reúne compartilhamento anônimo, edição colaborativa no navegador e histórico de versões em uma ferramenta."
             },
             stack: ["Laravel", "Reverb", "Monaco", "SQLite"],
             link: "https://github.com/fabisiakeduardo/anondrop",
-            linkLabel: "github.com/fabisiakeduardo/anondrop",
+            linkLabel: "github.com/fabisiakeduardo/anondrop"
           },
           {
             name: "BananaGit",
@@ -389,26 +413,23 @@ export const content = {
               decisions: [
                 {
                   title: "Construir uma interface desktop",
-                  description:
-                    "Kotlin e Compose Desktop formam a interface gráfica do aplicativo.",
+                  description: "Kotlin e Compose Desktop formam a interface gráfica do aplicativo."
                 },
                 {
                   title: "Usar JGit para operações de Git",
-                  description:
-                    "JGit fornece a integração com repositórios Git dentro da aplicação.",
+                  description: "JGit fornece a integração com repositórios Git dentro da aplicação."
                 },
                 {
                   title: "Apresentar ações em linguagem simples",
                   description:
-                    "A interface organiza operações como status, branches, stash e diff sem depender de comandos digitados no terminal.",
-                },
+                    "A interface organiza operações como status, branches, stash e diff sem depender de comandos digitados no terminal."
+                }
               ],
-              outcome:
-                "O projeto oferece uma interface desktop para operações de Git com ações em linguagem simples.",
+              outcome: "O projeto oferece uma interface desktop para operações de Git com ações em linguagem simples."
             },
             stack: ["Kotlin", "Compose Desktop", "JGit"],
             link: "https://github.com/fabisiakeduardo/bananagit",
-            linkLabel: "github.com/fabisiakeduardo/bananagit",
+            linkLabel: "github.com/fabisiakeduardo/bananagit"
           },
           {
             name: "Singr",
@@ -424,26 +445,23 @@ export const content = {
               decisions: [
                 {
                   title: "Permitir hospedagem própria",
-                  description:
-                    "O bot pode ser executado pelo responsável pelo servidor Discord.",
+                  description: "O bot pode ser executado pelo responsável pelo servidor Discord."
                 },
                 {
                   title: "Usar comandos de barra",
-                  description:
-                    "Comandos de barra oferecem a interface de controle dentro do Discord.",
+                  description: "Comandos de barra oferecem a interface de controle dentro do Discord."
                 },
                 {
                   title: "Separar integração e reprodução",
-                  description:
-                    "JDA integra o bot ao Discord, enquanto LavaPlayer cuida da reprodução de áudio.",
-                },
+                  description: "JDA integra o bot ao Discord, enquanto LavaPlayer cuida da reprodução de áudio."
+                }
               ],
               outcome:
-                "O Singr oferece reprodução de música nos canais de voz do Discord controlada por comandos de barra.",
+                "O Singr oferece reprodução de música nos canais de voz do Discord controlada por comandos de barra."
             },
             stack: ["Java", "JDA", "LavaPlayer"],
             link: "https://github.com/fabisiakeduardo/Singr",
-            linkLabel: "github.com/fabisiakeduardo/Singr",
+            linkLabel: "github.com/fabisiakeduardo/Singr"
           },
           {
             name: "CDN",
@@ -459,231 +477,329 @@ export const content = {
               decisions: [
                 {
                   title: "Oferecer uma API JSON",
-                  description:
-                    "A API concentra as operações de envio e disponibilização de arquivos de mídia.",
+                  description: "A API concentra as operações de envio e disponibilização de arquivos de mídia."
                 },
                 {
                   title: "Exigir chave de API",
-                  description:
-                    "A autenticação por chave protege o acesso às operações da API.",
+                  description: "A autenticação por chave protege o acesso às operações da API."
                 },
                 {
                   title: "Configurar limites de arquivo",
-                  description:
-                    "Os limites de arquivo podem ser ajustados para a instalação.",
-                },
+                  description: "Os limites de arquivo podem ser ajustados para a instalação."
+                }
               ],
               outcome:
-                "O projeto fornece uma API Laravel para receber e servir imagens e vídeos com autenticação por chave e limites configuráveis.",
+                "O projeto fornece uma API Laravel para receber e servir imagens e vídeos com autenticação por chave e limites configuráveis."
             },
             stack: ["Laravel", "PHP"],
             link: "https://github.com/fabisiakeduardo/CDN",
-            linkLabel: "github.com/fabisiakeduardo/CDN",
+            linkLabel: "github.com/fabisiakeduardo/CDN"
           },
           {
             name: "url-shortener",
             slug: "url-shortener",
             category: "UTILITÁRIO · LINKS",
-            description:
-              "Encurtador de URL direto ao ponto: cola uma URL, gera um link curto.",
+            description: "Encurtador de URL direto ao ponto: cola uma URL, gera um link curto.",
             caseStudy: {
-              problem:
-                "Compartilhar endereços longos pode ser inconveniente quando um link curto é suficiente.",
+              problem: "Compartilhar endereços longos pode ser inconveniente quando um link curto é suficiente.",
               approach:
                 "O url-shortener é uma pequena aplicação Laravel com SQLite que transforma uma URL em um link curto.",
               decisions: [
                 {
                   title: "Manter o escopo enxuto",
                   description:
-                    "A aplicação se concentra no fluxo de encurtar uma URL, sem apresentar recursos além desse objetivo.",
+                    "A aplicação se concentra no fluxo de encurtar uma URL, sem apresentar recursos além desse objetivo."
                 },
                 {
                   title: "Usar Laravel para a aplicação",
-                  description:
-                    "Laravel fornece a estrutura da aplicação web.",
+                  description: "Laravel fornece a estrutura da aplicação web."
                 },
                 {
                   title: "Persistir dados em SQLite",
-                  description:
-                    "SQLite é usado como banco de dados da aplicação.",
-                },
+                  description: "SQLite é usado como banco de dados da aplicação."
+                }
               ],
-              outcome:
-                "O resultado é uma aplicação pequena para gerar links curtos a partir de URLs.",
+              outcome: "O resultado é uma aplicação pequena para gerar links curtos a partir de URLs."
             },
             stack: ["Laravel", "SQLite", "Tailwind CSS"],
             link: "https://github.com/fabisiakeduardo/url-shortener",
-            linkLabel: "github.com/fabisiakeduardo/url-shortener",
-          },
-        ],
-      },
+            linkLabel: "github.com/fabisiakeduardo/url-shortener"
+          }
+        ]
+      }
     },
     experience: {
       heading: "Experiência",
+      intro: {
+        role: "Engenheiro de Software Independente (Self-employed, Contrato)",
+        period: "Nov 2023 até o momento | Remoto",
+        text:
+          "Projetos diretos por contrato para clientes no Brasil, cobrindo backend, frontend, Docker, CI/CD e operação em produção."
+      },
       items: [
         {
           company: "Preço Local",
-          role: "Software Engineer",
           period: "NOV 2025 → MAI 2026",
           bullets: [
-            "API REST do zero em Node.js/TypeScript para catálogos, preços e motores de busca",
-            "Cache distribuído em Redis reduzindo a latência de buscas recorrentes",
-            "Busca por geolocalização e cidade, com resultados ordenados por proximidade",
-            "App mobile cross-platform em React Native com UI responsiva",
-            "Serviços em Docker com CI/CD; publicado na Google Play e na App Store",
+            "Desenvolvi o produto inteiro sozinho para o cliente: API em Node.js, TypeScript e PostgreSQL, app em React Native (Expo) e painel web das lojas em React e Vite.",
+            "Implementei busca geográfica com Redis e ranking combinando distância, preço, popularidade e preferências do usuário.",
+            "Construí o cadastro de produtos, preços, estoque e promoções para lojas e a busca por cidade ou região, comparação de ofertas e favoritos para consumidores.",
+            "Cuidei de infraestrutura, Docker, CI/CD e publicação na App Store e no Google Play nas contas do cliente, encerrando minha participação após a entrega."
           ],
-          tags: ["Node.js", "TypeScript", "React Native", "Redis", "PostgreSQL", "Docker", "Geolocation", "CI/CD"],
+          tags:
+            ["Node.js", "TypeScript", "PostgreSQL", "Redis", "React Native", "Expo", "React", "Vite", "Docker", "CI/CD"],
           links: [
-            {
-              label: "Google Play",
-              url: "https://play.google.com/store/apps/details?id=com.anonymous.consultapreco",
-            },
-            {
-              label: "App Store",
-              url: "https://apps.apple.com/br/app/pre%C3%A7o-local/id6757374197",
-            },
-          ],
+            { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.anonymous.consultapreco" },
+            { label: "App Store", url: "https://apps.apple.com/br/app/pre%C3%A7o-local/id6757374197" }
+          ]
         },
         {
           company: "Sky Store",
-          role: "Software Engineer",
           period: "JUN 2025 → NOV 2025",
           bullets: [
-            "Serviços backend em Node.js e PostgreSQL para o e-commerce de produtos digitais",
-            "Filas RabbitMQ e cache Redis para processamento assíncrono de alto volume",
-            "Frontend da loja em React e armazenamento de arquivos em Amazon S3",
-            "Scripts Lua e mecânicas de servidor FiveM conectados a APIs e serviços backend",
-            "Painéis administrativos e ferramentas internas de gestão e operação",
+            "Construí sozinho um e-commerce de produtos digitais (chaves de jogos, assinaturas de streaming e links de download) com Node.js, Express, React, Next.js, PostgreSQL, Prisma e AWS.",
+            "Implementei a entrega assíncrona com RabbitMQ, alocando automaticamente uma chave do estoque ou liberando o link após a confirmação do pagamento.",
+            "Adicionei controle de estoque que marca o produto como esgotado assim que as chaves acabam, além de e-mails transacionais e mídia no Amazon S3.",
+            "Criei o painel administrativo de produtos, preços, página inicial e pedidos e mantive os deploys até sair antes da etapa final."
           ],
-          tags: ["Node.js", "React", "PostgreSQL", "Redis", "RabbitMQ", "AWS S3", "Lua", "FiveM", "Linux"],
-          links: [
-            { label: "SkyStore", url: "https://skystore.com.br" },
-            { label: "Americanópolis", url: "https://americanopolisroleplay.com" },
+          tags:
+            ["Node.js", "Express", "React", "Next.js", "PostgreSQL", "Prisma", "RabbitMQ", "AWS S3", "Docker", "CI/CD"],
+          links: []
+        },
+        {
+          company: "AmericanoPolis Roleplay",
+          period: "ABR 2025 → AGO 2025",
+          bullets: [
+            "Arquitetei do zero um servidor customizado de roleplay no FiveM para GTA V como único programador, para o mesmo cliente de Sky Store e Rituais de Axé.",
+            "Desenvolvi integrações no servidor em Lua e um portal web integrado para os jogadores gerenciarem vários personagens e veículos.",
+            "Implementei compras de VIP e gemas com ativação automática no jogo e atuei com um artista 3D que trouxe para mapas e recursos visuais, entregando o servidor completo."
           ],
+          tags: ["FiveM", "Lua", "Portal Web"],
+          links: []
         },
         {
           company: "Rituais de Axé",
-          role: "Software Engineer",
           period: "SET 2024 → JUN 2025",
           bullets: [
-            "Arquitetura de pagamentos com Pix instantâneo e matrícula automática na confirmação",
-            "APIs REST em Node.js para fluxos de alunos e endpoints administrativos",
-            "Jobs em background para status de pagamento e gatilhos de matrícula",
-            "Autenticação JWT com RBAC protegendo conteúdo e dados de usuários",
-            "Mídia em Amazon S3; ferramentas internas de gestão (ponto por foto, férias, automações)",
+            "Desenvolvi e operei sozinho uma plataforma de cursos online e conteúdo educacional com Next.js, React, Node.js, Express, PostgreSQL, Prisma, Redis e AWS.",
+            "Implementei pagamentos por Pix, cartão e boleto com liberação automática do curso após confirmação, planos de 30 dias, renovações e e-mails transacionais.",
+            "Adicionei login por código enviado por e-mail, armazenamento de vídeos e e-books no Amazon S3 e cache com Redis para dados de clientes.",
+            "Construí o painel administrativo com controle de acesso por papéis (RBAC) e cuidei de infraestrutura, deploy e operação em produção até a saída do projeto."
           ],
-          tags: ["Node.js", "React", "Redis", "AWS S3", "JWT", "RBAC", "Pix", "PostgreSQL"],
-          links: [
-            { label: "Rituais de Axé", url: "https://rituaisdeaxes.com" },
-          ],
+          tags: ["Next.js", "React", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "AWS S3", "RBAC", "Pix"],
+          links: []
         },
         {
-          company: "Plataforma de Consultas e Buscas Documentais",
-          role: "Full-Stack Developer",
-          period: "DEZ 2022 → SET 2024",
+          company: "Plataforma de Consulta de Dados (Cliente confidencial)",
+          period: "NOV 2023 → SET 2024",
           bullets: [
-            "Serviços de busca em Java com APIs de baixa latência para consultas complexas",
-            "Decomposição do monólito legado em microservices independentes",
-            "Pipelines de indexação de alto volume e mensageria assíncrona com RabbitMQ",
-            "Cache Redis distribuído e otimização de queries PostgreSQL sob carga",
-            "Modernização Java/PHP → Laravel, testes automatizados e pipelines CI/CD",
+            "Fiz a maior parte do desenvolvimento ao lado de outro desenvolvedor, corrigindo e estendendo o sistema existente em PHP 8 puro e MySQL com APIs de busca antes de construir a substituição completa em Node.js, Express, React, Next.js, PostgreSQL e Redis.",
+            "Criei um sistema modular de plugins registrados em runtime com dependências entre módulos, normalizando respostas de APIs externas contratadas, scrapers próprios com Puppeteer e bancos de dados em um pipeline único com retries e tratamento de falhas.",
+            "Implementei o débito transacional de créditos no PostgreSQL para cobrar somente após sucesso na consulta, junto com autenticação JWT e painel administrativo com permissões.",
+            "Adicionei limites de consulta por módulo e por conta, CAPTCHA, detecção de bots e correções de vulnerabilidades em produção.",
+            "Cuidei da infraestrutura e da operação enquanto a plataforma chegava a mais de 5.000 clientes, otimizando cenários específicos de busca lenta de cerca de 10s para 5s e de cerca de 30s para 10s."
           ],
-          tags: ["Java", "PostgreSQL", "Redis", "RabbitMQ", "Microservices", "PHP", "Laravel", "CI/CD"],
-          links: [],
-        },
-      ],
+          tags:
+            ["Node.js", "Express", "React", "Next.js", "PostgreSQL", "Redis", "Puppeteer", "PHP 8", "MySQL", "JWT"],
+          links: []
+        }
+      ]
     },
     stack: {
       heading: "Stack",
+      short: ["linguagens", "frameworks", "dados", "infra", "auth"],
+      intro: "Com o que eu trabalho. Pra lista completa, digita `neofetch` no terminal lá em cima.",
       groups: [
         {
           name: "Linguagens",
-          items: ["JavaScript", "TypeScript", "Java", "Python", "PHP", "Ruby", "Kotlin", "Lua"],
+          items: ["TypeScript", "JavaScript", "PHP", "Java", "Ruby", "Kotlin", "Rust", "Elixir", "Lua"]
         },
         {
           name: "Frameworks & libs",
-          items: ["Node.js", "Express.js", "Spring Boot", "Laravel", "Rails", "React", "Next.js", "React Native", "Bun", "Elysia", "Tailwind CSS"],
+          items: [
+            "Node.js",
+            "Express.js",
+            "Bun",
+            "Elysia",
+            "React",
+            "Next.js",
+            "React Native",
+            "Expo",
+            "Vite",
+            "Vue.js",
+            "TanStack Start",
+            "Tailwind CSS",
+            "Rails",
+            "Laravel"
+          ]
         },
         {
           name: "Dados & mensageria",
-          items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "Firestore", "RabbitMQ", "Kafka", "BullMQ"],
-        },
-        {
-          name: "IA",
-          items: ["Claude Code", "Devin IDE", "Prompt Engineering", "OpenDesign"],
+          items: ["PostgreSQL", "Redis", "RabbitMQ", "BullMQ", "Prisma", "Drizzle ORM", "MySQL", "MongoDB", "SQLite"]
         },
         {
           name: "Infra & DevOps",
-          items: ["AWS", "Docker", "Linux (Arch)", "GitHub Actions", "Proxmox", "Nginx", "Apache", "Git", "CI/CD"],
+          items: ["AWS (S3)", "Docker", "Linux (Arch)", "Git", "CI/CD", "GitHub Actions", "Proxmox", "Nginx", "MinIO"]
         },
         {
-          name: "Práticas & protocolos",
-          items: ["REST APIs", "GraphQL", "gRPC", "WebSocket", "JWT", "OIDC", "Microservices", "Metodologias ágeis"],
-        },
-      ],
+          name: "Auth, pagamentos e práticas",
+          items:
+            ["REST APIs", "OIDC", "JWT", "2FA", "RBAC", "Stripe", "Pix", "Testes unitários e de integração", "Scrum"]
+        }
+      ]
     },
     about: {
       heading: "Sobre",
-      body: "Engenheiro de software do Rio Grande do Sul, focado em backend e sistemas distribuídos, com range full-stack. Trabalho em todo o ciclo do produto: arquitetura, APIs, dados, infraestrutura em nuvem e deploy. Gosto da fronteira entre engenharia, produto e negócio: entender o problema por trás da feature e construir o que faz sentido tecnicamente e como produto.",
+      body:
+        "Nos últimos 3 anos, trabalhei de forma independente por contrato para clientes no Brasil, quase sempre como o único ou o principal desenvolvedor de cada produto. Meu trabalho cobre desde a modelagem de banco e APIs REST até interfaces web ou mobile, Docker, CI/CD e operação em produção. Nesse período, ajudei a reconstruir uma plataforma de consulta de dados que passou de 5.000 clientes e publiquei um app de comparação de preços na App Store e no Google Play. Minha base está em Node.js, TypeScript e PostgreSQL, com facilidade para trabalhar em outras stacks e inteiramente em inglês.",
       facts: [
         { label: "Base", value: "Rio Grande do Sul, Brasil" },
         { label: "Formação", value: "Ciência da Computação, Universidade Regional Integrada (2024 - 2027)" },
         { label: "Idiomas", value: "Português nativo, inglês profissional" },
-        { label: "Foco", value: "APIs, sistemas distribuídos, mensageria, pagamentos" },
+        { label: "Foco", value: "APIs Backend, Pagamentos e Créditos, Filas Assíncronas, Busca e Modelagem de Dados" }
+      ]
+    },
+    security: {
+      heading: "Aprendendo a defender o que eu construo",
+      shippedLabel: "já no meu trabalho",
+      learningLabel: "estudando agora",
+      shipped: [
+        {
+          key: "identity",
+          text:
+            "Implementei um Identity Provider OIDC completo com Authorization Code Flow, JWT, JWKS, introspecção de token, 2FA e gestão de sessões.",
+          href: "/projects/vianova"
+        },
+        {
+          key: "credits",
+          text:
+            "Implementei o débito transacional de créditos no PostgreSQL para cobrar somente após sucesso na consulta, junto com autenticação JWT e painel administrativo com permissões.",
+          href: "/#experience"
+        },
+        {
+          key: "payments",
+          text:
+            "Implementei pagamentos por Pix, cartão e boleto com liberação automática do curso após confirmação, planos de 30 dias, renovações e e-mails transacionais.",
+          href: "/#experience"
+        },
+        {
+          key: "hardening",
+          text:
+            "Adicionei limites de consulta por módulo e por conta, CAPTCHA, detecção de bots e correções de vulnerabilidades em produção.",
+          href: "/#experience"
+        }
       ],
+      learning: ["Segurança ofensiva e pentesting"]
     },
     blog: {
       heading: "Blog",
       intro: "O que eu construo, aprendo e quebro no caminho.",
       readMore: "Ler post",
       ptOnly: "post em pt-BR",
-      backToBlog: "Voltar pro blog",
+      backToBlog: "Voltar pro blog"
     },
     footer: {
       heading: "Vamos construir algo?",
-      note: "Aberto a oportunidades remotas ou com relocation como backend ou full-stack engineer.",
+      copy: "Copiar e-mail",
+      copied: "Copiado",
+      note:
+        "Aberto apenas a oportunidades 100% remotas, no Brasil ou no exterior, como engenheiro de software backend ou full stack, com trabalho em inglês.",
       email: "eduardofabisiak@proton.me",
       socials: [
         { label: "GitHub", url: "https://github.com/fabisiakeduardo" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/eduardofabisiak" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/eduardofabisiak" }
       ],
       location: "Rio Grande do Sul · Brasil",
-      copyright: '$ echo "© 2026 Eduardo Fabisiak"',
+      copyright: "$ echo \"© 2026 Eduardo Fabisiak\""
     },
     notFound: {
       error: "arquivo ou diretório inexistente",
       hint: "Essa página não existe, ou ainda não foi escrita.",
-      back: "$ cd ~",
-    },
+      back: "$ cd ~"
+    }
   },
   en: {
     nav: {
+      about: "About",
       projects: "Projects",
+      security: "Security",
       experience: "Experience",
       stack: "Stack",
-      about: "About",
       blog: "Blog",
       contact: "Contact",
       skip: "skip to content",
+      label: "main navigation",
+      menu: "open menu",
+      close: "close menu"
     },
     hero: {
-      command: "$ whoami",
       name: "Eduardo Fabisiak",
-      role: "backend and full-stack software engineer, from Rio Grande do Sul, Brazil.",
+      role:
+        "Backend-focused software engineer shipping REST APIs, payment flows, async queues and production infrastructure with Node.js, TypeScript and PostgreSQL.",
+      ctaPrimary: "See the work",
+      dragHint: "drag to spin",
       facts: [
         { label: "role", value: "Backend Software Engineer" },
         { label: "location", value: "Rio Grande do Sul, Brazil" },
         { label: "timezone", value: "America/Sao_Paulo" },
-        { label: "experience", value: "4+ years" },
-        { label: "languages", value: "Portuguese (native), English (professional)" },
+        { label: "experience", value: "3 years" },
+        { label: "languages", value: "Portuguese (native), English (professional)" }
+      ]
+    },
+    meta: {
+      title: "Eduardo Enrique Fabisiak",
+      description:
+        "Eduardo Enrique Fabisiak, backend-focused Software Engineer. Node.js, TypeScript, PostgreSQL, Redis, AWS and Docker. Remote work from Brazil."
+    },
+    terminal: {
+      host: "guest@fabisiak.dev",
+      path: "~",
+      welcome: "fabisiak.dev remote shell. type `help`.",
+      placeholder: "type a command",
+      quick: ["help", "whoami", "ls", "cat naia", "shield", "impact"],
+      notFound: "command not found: {cmd}. try `help`.",
+      helpTitle: "available commands",
+      help: [
+        ["whoami", "who this is"],
+        ["ls", "list projects"],
+        ["cat <name>", "inspect project summary and stack"],
+        ["open <name>", "open a case study"],
+        ["cd <section>", "jump to a page section"],
+        ["shield", "shield status"],
+        ["impact", "fire matter into the accretion disk"],
+        ["spin", "accelerate disk rotation"],
+        ["neofetch", "print the stack"],
+        ["contact", "email and links"],
+        ["lang pt|en", "switch language"],
+        ["history", "session command history"],
+        ["clear", "wipe the screen"]
       ],
-      links: [
-        { label: "github", value: "github.com/fabisiakeduardo", url: "https://github.com/fabisiakeduardo" },
-        { label: "linkedin", value: "/in/eduardofabisiak", url: "https://www.linkedin.com/in/eduardofabisiak" },
-        { label: "email", value: "eduardofabisiak@proton.me", url: "mailto:eduardofabisiak@proton.me" },
-      ],
-      ctaPrimary: "View projects",
-      ctaSecondary: "Get in touch",
+      whoami:
+        ["eduardo fabisiak", "backend-focused software engineer", "rio grande do sul, brazil. 3 years of experience."],
+      lsDir: "projects/",
+      lsHint: "click a project or type `cat <name>` / `open <name>`",
+      openMissing: "which project? `open naia`, for example",
+      openUnknown: "no such project",
+      catMissing: "which project? `cat mitsy`, for example",
+      cdUsage: "sections: about, projects, security, experience, stack, blog, contact",
+      cdOk: "jumping to #{section}",
+      cdUnknown: "section not found: {section}",
+      spinOk: "orbital spin boost applied.",
+      historyEmpty: "no commands run yet.",
+      shield: "shield: nominal",
+      shieldCount: "{count} impacts absorbed this session",
+      shieldStudying: "studying: offensive security & pentesting",
+      impact: ["object on approach", "deflected. shield holds."],
+      contactTitle: "contact",
+      langOk: "language switched to english",
+      langUsage: "usage: lang pt | lang en",
+      sudoDenied: "you are not in the sudoers file. this incident will be reported.",
+      sudoGranted: ["permission granted", "opening your mail app"],
+      sudoNiceTry: "nice try.",
+      neofetchRole: "role",
+      neofetchBase: "base",
+      role: "backend engineer",
+      base: "rio grande do sul, brazil"
     },
     projects: {
       heading: "Projects",
@@ -691,311 +807,276 @@ export const content = {
       caseStudyCta: "Read case study",
       projectsPath: "~/projects",
       backToProjects: "Back to projects",
-      caseStudyLabels: {
-        problem: "Problem",
-        approach: "Approach",
-        decisions: "Decisions",
-        outcome: "Outcome",
-      },
+      contentsLabel: "case study contents",
+      stackLabel: "stack",
+      caseStudyLabels: { problem: "Problem", approach: "Approach", decisions: "Decisions", outcome: "Outcome" },
       items: [
         {
-          name: "Pendência",
-          slug: "pendencia",
-          category: "SaaS · ACCOUNTING",
+          name: "Mitsy",
+          slug: "mitsy",
+          category: "DISCORD · COMMUNITY",
           description:
-            "SaaS for accounting firms to control what's still missing each month: document requests per client and period, submissions through a link with no account, per-item approval or rejection, automatic reminders and ZIP/CSV export. Live in production.",
+            "Discord community bot and Vue.js web dashboard that grew past 1,000 servers and earned official Discord verification. Built between 2020 and 2023, evolving from Java to TypeScript with a custom slash-command library and PostgreSQL.",
           caseStudy: {
             problem:
-              "Accounting firms need to track which documents are still missing from each client for each monthly period.",
+              "Discord communities needed a single bot covering moderation, per-server configuration, profiles, badges, fun features and virtual economy without juggling separate tools, paired with a web dashboard for easier setup.",
             approach:
-              "Pendência organizes monthly requests by client and period, accepts submissions through a link without requiring an account, and brings together item review, reminders and export.",
+              "I built and iterated on the bot and its Vue.js dashboard over three years while collaborating with a community of over 100 people, more than 10 moderators, artists and another developer. As usage grew, I rewrote the stack to keep maintenance manageable.",
             decisions: [
               {
-                title: "Organize by client and period",
                 description:
-                  "Each request represents the documents expected from a client for a monthly period.",
+                  "Rewrote the bot across three iterations, moving from Java to JavaScript with Discord.js and finally to TypeScript with Eris for tighter control and type safety."
               },
+              { description: "Built a custom slash-command library directly on top of Eris." },
               {
-                title: "Accept submissions without an account",
                 description:
-                  "Clients submit documents through the request link without creating an account.",
-              },
-              {
-                title: "Review and export each request",
-                description:
-                  "Each item can be approved or returned, with automatic reminders and ZIP or CSV export.",
-              },
+                  "Migrated storage from MongoDB to PostgreSQL to organize server settings, profiles, badges and virtual economy data."
+              }
             ],
             outcome:
-              "The product brings monthly requests, submissions, item-by-item review, reminders and export into one workflow that is live in production.",
+              "Mitsy reached more than 1,000 Discord servers and earned official Discord verification. It started with 5 supporters on Catarse and later added a premium plan, before I shut it down in 2023 because funding no longer covered operating costs."
           },
-          stack: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Railway"],
-          link: "https://pendencia.site",
-          linkLabel: "pendencia.site",
-          motif: "ledger",
+          stack: ["TypeScript", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
+          links: [
+            { label: "top.gg/bot/762476895202967563", url: "https://top.gg/bot/762476895202967563" },
+            { label: "catarse.me/mitsy", url: "https://www.catarse.me/mitsy" }
+          ],
+          motif: "field"
         },
         {
           name: "Naia",
           slug: "naia",
-          category: "SaaS · MESSAGING",
           description:
-            "Multitenant bulk campaign platform for WhatsApp and Telegram, with 98%+ delivery rate, send pacing, webhooks, retries and real-time tracking. Ran in production serving real customers and is now open source.",
+            "Open-source multi-tenant platform for WhatsApp and Telegram campaigns, scheduling, contact segmentation, automations and usage credits. Built in 2026 as a TypeScript monorepo with Bun, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ and Redis.",
           caseStudy: {
             problem:
-              "Bulk campaigns on WhatsApp and Telegram need delivery tracking without losing control over message pacing and retries.",
+              "After building an early bulk messaging tool in 2023 that served a few clients, I wanted to rebuild it cleanly to handle multi-tenant campaigns across WhatsApp and Telegram with reliable queueing, clear session isolation and accurate credit accounting.",
             approach:
-              "Naia provides a multitenant campaign platform with send pacing, webhooks, retries and real-time tracking.",
+              "I structured the 2026 rewrite as a TypeScript monorepo using Bun, Turborepo, Elysia, React, TanStack Start, PostgreSQL, Drizzle ORM, BullMQ, Redis, MinIO/S3, Baileys, GramJS and Docker, connecting it to ViaNova for identity and access.",
             decisions: [
               {
-                title: "Support two messaging channels",
                 description:
-                  "Campaigns can run through WhatsApp and Telegram on the same platform.",
+                  "Split the API, background worker and messaging session host into separate services so long-lived WhatsApp and Telegram connections stay isolated from HTTP traffic and job execution."
               },
               {
-                title: "Control message delivery",
                 description:
-                  "Send pacing, webhooks and retries are part of the campaign flow.",
+                  "Implemented at-least-once delivery with idempotency, task recovery and credit debits inside the same database transaction to avoid double charges or lost state."
               },
               {
-                title: "Track campaigns in real time",
                 description:
-                  "The platform shows delivery progress and reports a 98%+ delivery rate.",
-              },
+                  "Added integration tests alongside the monorepo setup to verify campaign flows, queues and database transactions."
+              }
             ],
             outcome:
-              "The platform ran in production serving real customers and is now open source.",
+              "The 2026 version ran in production, did not gain users, and I decided to shut it down and publish the full source code on GitHub at github.com/fabisiakeduardo/Naia."
           },
-          stack: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Docker"],
+          stack: [
+            "Bun",
+            "Elysia",
+            "TypeScript",
+            "React",
+            "TanStack Start",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "BullMQ",
+            "Redis",
+            "Docker"
+          ],
           link: "https://github.com/fabisiakeduardo/Naia",
           linkLabel: "github.com/fabisiakeduardo/Naia",
           motif: "broadcast",
+          category: "SaaS · MESSAGING"
         },
         {
-          name: "Vianova",
+          name: "ViaNova",
           slug: "vianova",
-          category: "IDENTITY · BILLING",
           description:
-            "Account, identity and billing hub with a custom OIDC provider, OAuth2 and 2FA, multi-workspace RBAC and Stripe subscriptions. Ran in production and is now open source.",
+            "Open-source OIDC Identity Provider and multi-tenant access platform built to serve as the shared auth and billing layer behind Naia and planned SaaS products. Written in TypeScript with Bun, Elysia, TanStack Start, React, PostgreSQL, Drizzle ORM, BullMQ, MinIO, Stripe and Docker.",
           caseStudy: {
             problem:
-              "Maintaining accounts, identity and billing in each product duplicates work.",
+              "Building separate login, organization permissions and billing logic inside each planned SaaS product creates duplicated auth code and inconsistent access rules across tenants.",
             approach:
-              "Vianova centralizes these capabilities in a hub with its own OIDC provider, OAuth2, 2FA, multi-workspace RBAC and Stripe subscriptions.",
+              "I designed ViaNova in 2026 as a standalone identity and access core in a TypeScript monorepo with Bun, Elysia, TanStack Start, React, PostgreSQL, Drizzle ORM, BullMQ, MinIO, Stripe and Docker, powering authentication and permissions for Naia.",
             decisions: [
               {
-                title: "Centralize accounts and identity",
                 description:
-                  "The foundation uses its own OIDC provider with OAuth2 and two-factor authentication.",
+                  "Implemented a full OIDC Identity Provider with Authorization Code Flow, JWT, JWKS, token introspection, 2FA and session management."
               },
               {
-                title: "Separate access by workspace",
                 description:
-                  "Multi-workspace RBAC organizes permissions across workspaces.",
+                  "Modeled users, organizations and permissions across products, applications and tenants, alongside scoped service tokens for backend-to-backend calls."
               },
               {
-                title: "Include subscriptions in the same foundation",
                 description:
-                  "Stripe subscriptions are part of the account, identity and billing hub.",
-              },
+                  "Centralized internal auth, transactional emails and Stripe billing in one hub so connected applications consume entitlements instead of reimplementing subscriptions."
+              }
             ],
             outcome:
-              "Vianova ran in production and is now open source.",
+              "ViaNova served as Naia's identity and access layer. After shutting down the 2026 product attempt without external customers, I published the repository as open source at github.com/fabisiakeduardo/ViaNova."
           },
-          stack: ["Bun", "TypeScript", "Elysia", "Stripe", "PostgreSQL", "OIDC"],
-          link: "https://github.com/fabisiakeduardo/Vianova",
-          linkLabel: "github.com/fabisiakeduardo/Vianova",
+          stack: [
+            "Bun",
+            "Elysia",
+            "TypeScript",
+            "TanStack Start",
+            "React",
+            "PostgreSQL",
+            "Drizzle ORM",
+            "BullMQ",
+            "OIDC",
+            "Stripe",
+            "Docker"
+          ],
+          link: "https://github.com/fabisiakeduardo/ViaNova",
+          linkLabel: "github.com/fabisiakeduardo/ViaNova",
           motif: "orbit",
-        },
-        {
-          name: "Onda",
-          slug: "onda",
-          category: "SELF-HOSTED · VOICE & CHAT",
-          description:
-            "A Discord alternative where the community runs on the host's own server: voice, video, text, history and moderation stay entirely with the host, even behind CGNAT. Onda only holds the identity, which travels across servers.",
-          caseStudy: {
-            problem:
-              "A community needs voice, video, text, history and moderation on its own server without losing its identity across servers.",
-            approach:
-              "Onda proposes a Discord alternative where the community runs on the host's server while its identity can travel between servers.",
-            decisions: [
-              {
-                title: "Keep the community on its host's server",
-                description:
-                  "Voice, video, text, history and moderation stay with the person hosting the community.",
-              },
-              {
-                title: "Separate identity from the server",
-                description:
-                  "The proposal keeps identity with Onda so it can travel between servers.",
-              },
-              {
-                title: "Account for connections behind CGNAT",
-                description:
-                  "The current description presents the proposal as usable even behind CGNAT.",
-              },
-            ],
-            outcome:
-              "The described proposal keeps a community and its content on the host's server, with an identity that travels between servers.",
-          },
-          stack: [],
-          link: "https://ondachat.app",
-          linkLabel: "ondachat.app",
-          motif: "field",
-        },
-        {
-          name: "Currículos",
-          slug: "curriculos",
-          category: "AI · PRODUCTIVITY",
-          description:
-            "Rails app that generates resumes tailored to each job posting: extracts keywords from the description, scores the match and rewrites summary and bullets. Chat assistant, LinkedIn PDF import and multi-provider AI (Ollama, OpenAI, Anthropic, Gemini).",
-          caseStudy: {
-            problem:
-              "A resume needs to highlight the match between the experience it presents and the requirements of each job posting.",
-            approach:
-              "The app extracts keywords from a job description, scores the match and rewrites the resume summary and bullets.",
-            decisions: [
-              {
-                title: "Use the job posting as a reference",
-                description:
-                  "Keyword extraction and match scoring start from the opportunity's text.",
-              },
-              {
-                title: "Tailor the resume content",
-                description:
-                  "The summary and bullets are rewritten for each job, with help from a chat assistant.",
-              },
-              {
-                title: "Offer PDF import and AI providers",
-                description:
-                  "The app imports LinkedIn PDFs and offers Ollama, OpenAI, Anthropic and Gemini.",
-              },
-            ],
-            outcome:
-              "The app generates resumes tailored to each job and combines match analysis, rewriting, chat and LinkedIn PDF import.",
-          },
-          stack: ["Rails 8", "SQLite", "Hotwire", "Stimulus", "LLM"],
-          link: "https://github.com/fabisiakeduardo/curriculos",
-          linkLabel: "github.com/fabisiakeduardo/curriculos",
-          motif: "flux",
-        },
-        {
-          name: "rust-pathtracer",
-          slug: "rust-pathtracer",
-          category: "RUST · GRAPHICS",
-          description:
-            "Monte Carlo path tracer in Rust with two backends: a parallel CPU renderer (rayon + BVH) and a real-time GPU path tracer on OpenGL 4.3 compute shaders with progressive accumulation. Lambertian, metal and dielectric materials, depth of field and an interactive fly camera.",
-          caseStudy: {
-            problem:
-              "Explore Monte Carlo path tracing in Rust through both parallel CPU rendering and interactive GPU visualization.",
-            approach:
-              "The project offers a CPU backend using rayon and BVH and a GPU backend using OpenGL 4.3 compute shaders with progressive accumulation.",
-            decisions: [
-              {
-                title: "Keep two rendering backends",
-                description:
-                  "The CPU produces parallel renders while the GPU offers an interactive path tracer.",
-              },
-              {
-                title: "Accelerate CPU rendering",
-                description:
-                  "The CPU backend combines parallelism with rayon and a BVH.",
-              },
-              {
-                title: "Accumulate GPU samples progressively",
-                description:
-                  "The OpenGL 4.3 backend uses compute shaders and progressive accumulation with an interactive fly camera.",
-              },
-            ],
-            outcome:
-              "The project combines CPU and GPU rendering, Lambertian, metal and dielectric materials, and depth of field.",
-          },
-          stack: ["Rust", "OpenGL", "GLSL", "Rayon", "BVH"],
-          link: "https://github.com/fabisiakeduardo/rust-pathtracer",
-          linkLabel: "github.com/fabisiakeduardo/rust-pathtracer",
-          motif: "trace",
-        },
-        {
-          name: "fio",
-          slug: "fio",
-          category: "LINUX · AUDIO",
-          description:
-            "Virtual audio patchbay for Linux with PipeWire and PulseAudio. Creates virtual devices, routes applications and microphones through saved rules, and restores configuration when the server state drifts.",
-          caseStudy: {
-            problem:
-              "Manually configuring audio devices and routes with pactl means repeating commands for a setup that should remain available.",
-            approach:
-              "fio creates virtual devices and saves rules for routing applications, microphones and devices, reconciling the desired configuration with the audio server.",
-            decisions: [
-              {
-                title: "Use the PulseAudio compatibility API",
-                description:
-                  "The backend uses libpulse-binding and works with PipeWire through pipewire-pulse without PipeWire-specific code.",
-              },
-              {
-                title: "Separate desired state from execution",
-                description:
-                  "Persisted configuration and pure action planning are separate from the layer that performs server operations.",
-              },
-              {
-                title: "Detect and correct drift",
-                description:
-                  "fio identifies devices, routes or links that no longer match saved configuration and offers restoration.",
-              },
-            ],
-            outcome:
-              "Saved routes can be reapplied and application rules also cover streams that appear later, without repeating pactl commands manually.",
-          },
-          stack: ["Rust", "SvelteKit", "TypeScript", "Tauri", "PipeWire"],
-          link: "https://github.com/fabisiakeduardo/fio",
-          linkLabel: "github.com/fabisiakeduardo/fio",
-          motif: "broadcast",
-        },
-        {
-          name: "AImongUS",
-          slug: "aimongus",
-          category: "ELIXIR · AGENTS",
-          description:
-            "Social deduction matches between LLM agents, watched live in the browser. Each pawn has its own GenServer, polls a limited view of the game and acts through an authoritative engine; matches can be recorded and replayed.",
-          caseStudy: {
-            problem:
-              "AI agents need to play a social deduction match with individual views, consistent rules and an experience that lets people follow the game.",
-            approach:
-              "Each agent runs in its own GenServer, polls a filtered view of the authoritative game engine and submits intents validated against its rules. Matches are watched through a Phoenix LiveView interface with Three.js.",
-            decisions: [
-              {
-                title: "Run one process per agent",
-                description:
-                  "Each pawn is an OTP-supervised GenServer that polls the game state.",
-              },
-              {
-                title: "Limit what each agent can observe",
-                description:
-                  "The view sent to a prompt contains only what that agent could observe in the match.",
-              },
-              {
-                title: "Validate intents in the game engine",
-                description:
-                  "Moves, tasks, kills, speech and votes are validated against server-side rules.",
-              },
-              {
-                title: "Record matches and provide a local adapter",
-                description:
-                  "Matches are recorded as JSONL, and the stub adapter runs locally without API keys.",
-              },
-            ],
-            outcome:
-              "Matches can be watched live in the browser and replayed later; the stub adapter runs scripted agents locally with no API cost.",
-          },
-          stack: ["Elixir", "Phoenix LiveView", "OTP", "Three.js"],
-          link: "https://github.com/fabisiakeduardo/aimongus",
-          linkLabel: "github.com/fabisiakeduardo/aimongus",
-          motif: "orbit",
-        },
+          category: "IDENTITY · BILLING"
+        }
       ],
       oss: {
         heading: "Open source",
         intro: "Tools I built for myself and published for anyone to use.",
         items: [
+          {
+            name: "Currículos",
+            slug: "curriculos",
+            category: "AI · PRODUCTIVITY",
+            description:
+              "Rails app that generates resumes tailored to each job posting: extracts keywords from the description, scores the match and rewrites summary and bullets. Chat assistant, LinkedIn PDF import and multi-provider AI (Ollama, OpenAI, Anthropic, Gemini).",
+            caseStudy: {
+              problem:
+                "A resume needs to highlight the match between the experience it presents and the requirements of each job posting.",
+              approach:
+                "The app extracts keywords from a job description, scores the match and rewrites the resume summary and bullets.",
+              decisions: [
+                {
+                  title: "Use the job posting as a reference",
+                  description: "Keyword extraction and match scoring start from the opportunity's text."
+                },
+                {
+                  title: "Tailor the resume content",
+                  description: "The summary and bullets are rewritten for each job, with help from a chat assistant."
+                },
+                {
+                  title: "Offer PDF import and AI providers",
+                  description: "The app imports LinkedIn PDFs and offers Ollama, OpenAI, Anthropic and Gemini."
+                }
+              ],
+              outcome:
+                "The app generates resumes tailored to each job and combines match analysis, rewriting, chat and LinkedIn PDF import."
+            },
+            stack: ["Rails 8", "SQLite", "Hotwire", "Stimulus", "LLM"],
+            link: "https://github.com/fabisiakeduardo/curriculos",
+            linkLabel: "github.com/fabisiakeduardo/curriculos",
+            motif: "flux"
+          },
+          {
+            name: "rust-pathtracer",
+            slug: "rust-pathtracer",
+            category: "RUST · GRAPHICS",
+            description:
+              "Monte Carlo path tracer in Rust with two backends: a parallel CPU renderer (rayon + BVH) and a real-time GPU path tracer on OpenGL 4.3 compute shaders with progressive accumulation. Lambertian, metal and dielectric materials, depth of field and an interactive fly camera.",
+            caseStudy: {
+              problem:
+                "Explore Monte Carlo path tracing in Rust through both parallel CPU rendering and interactive GPU visualization.",
+              approach:
+                "The project offers a CPU backend using rayon and BVH and a GPU backend using OpenGL 4.3 compute shaders with progressive accumulation.",
+              decisions: [
+                {
+                  title: "Keep two rendering backends",
+                  description: "The CPU produces parallel renders while the GPU offers an interactive path tracer."
+                },
+                {
+                  title: "Accelerate CPU rendering",
+                  description: "The CPU backend combines parallelism with rayon and a BVH."
+                },
+                {
+                  title: "Accumulate GPU samples progressively",
+                  description:
+                    "The OpenGL 4.3 backend uses compute shaders and progressive accumulation with an interactive fly camera."
+                }
+              ],
+              outcome:
+                "The project combines CPU and GPU rendering, Lambertian, metal and dielectric materials, and depth of field."
+            },
+            stack: ["Rust", "OpenGL", "GLSL", "Rayon", "BVH"],
+            link: "https://github.com/fabisiakeduardo/rust-pathtracer",
+            linkLabel: "github.com/fabisiakeduardo/rust-pathtracer",
+            motif: "trace"
+          },
+          {
+            name: "fio",
+            slug: "fio",
+            category: "LINUX · AUDIO",
+            description:
+              "Virtual audio patchbay for Linux with PipeWire and PulseAudio. Creates virtual devices, routes applications and microphones through saved rules, and restores configuration when the server state drifts.",
+            caseStudy: {
+              problem:
+                "Manually configuring audio devices and routes with pactl means repeating commands for a setup that should remain available.",
+              approach:
+                "fio creates virtual devices and saves rules for routing applications, microphones and devices, reconciling the desired configuration with the audio server.",
+              decisions: [
+                {
+                  title: "Use the PulseAudio compatibility API",
+                  description:
+                    "The backend uses libpulse-binding and works with PipeWire through pipewire-pulse without PipeWire-specific code."
+                },
+                {
+                  title: "Separate desired state from execution",
+                  description:
+                    "Persisted configuration and pure action planning are separate from the layer that performs server operations."
+                },
+                {
+                  title: "Detect and correct drift",
+                  description:
+                    "fio identifies devices, routes or links that no longer match saved configuration and offers restoration."
+                }
+              ],
+              outcome:
+                "Saved routes can be reapplied and application rules also cover streams that appear later, without repeating pactl commands manually."
+            },
+            stack: ["Rust", "SvelteKit", "TypeScript", "Tauri", "PipeWire"],
+            link: "https://github.com/fabisiakeduardo/fio",
+            linkLabel: "github.com/fabisiakeduardo/fio",
+            motif: "audio"
+          },
+          {
+            name: "AImongUS",
+            slug: "aimongus",
+            category: "ELIXIR · AGENTS",
+            description:
+              "Social deduction matches between LLM agents, watched live in the browser. Each pawn has its own GenServer, polls a limited view of the game and acts through an authoritative engine; matches can be recorded and replayed.",
+            caseStudy: {
+              problem:
+                "AI agents need to play a social deduction match with individual views, consistent rules and an experience that lets people follow the game.",
+              approach:
+                "Each agent runs in its own GenServer, polls a filtered view of the authoritative game engine and submits intents validated against its rules. Matches are watched through a Phoenix LiveView interface with Three.js.",
+              decisions: [
+                {
+                  title: "Run one process per agent",
+                  description: "Each pawn is an OTP-supervised GenServer that polls the game state."
+                },
+                {
+                  title: "Limit what each agent can observe",
+                  description: "The view sent to a prompt contains only what that agent could observe in the match."
+                },
+                {
+                  title: "Validate intents in the game engine",
+                  description: "Moves, tasks, kills, speech and votes are validated against server-side rules."
+                },
+                {
+                  title: "Record matches and provide a local adapter",
+                  description: "Matches are recorded as JSONL, and the stub adapter runs locally without API keys."
+                }
+              ],
+              outcome:
+                "Matches can be watched live in the browser and replayed later; the stub adapter runs scripted agents locally with no API cost."
+            },
+            stack: ["Elixir", "Phoenix LiveView", "OTP", "Three.js"],
+            link: "https://github.com/fabisiakeduardo/aimongus",
+            linkLabel: "github.com/fabisiakeduardo/aimongus",
+            motif: "agents"
+          },
           {
             name: "AnonDrop",
             slug: "anondrop",
@@ -1010,26 +1091,23 @@ export const content = {
               decisions: [
                 {
                   title: "Share through tokens",
-                  description:
-                    "Anonymous access is token-based, with no account required to share files.",
+                  description: "Anonymous access is token-based, with no account required to share files."
                 },
                 {
                   title: "Edit text and code in the browser",
-                  description:
-                    "Reverb and Monaco support collaborative editing directly in the browser.",
+                  description: "Reverb and Monaco support collaborative editing directly in the browser."
                 },
                 {
                   title: "Keep version history",
-                  description:
-                    "The history makes earlier versions of shared content available for review.",
-                },
+                  description: "The history makes earlier versions of shared content available for review."
+                }
               ],
               outcome:
-                "The project brings anonymous sharing, collaborative browser editing and version history together in one tool.",
+                "The project brings anonymous sharing, collaborative browser editing and version history together in one tool."
             },
             stack: ["Laravel", "Reverb", "Monaco", "SQLite"],
             link: "https://github.com/fabisiakeduardo/anondrop",
-            linkLabel: "github.com/fabisiakeduardo/anondrop",
+            linkLabel: "github.com/fabisiakeduardo/anondrop"
           },
           {
             name: "BananaGit",
@@ -1045,26 +1123,23 @@ export const content = {
               decisions: [
                 {
                   title: "Build a desktop interface",
-                  description:
-                    "Kotlin and Compose Desktop provide the application's graphical interface.",
+                  description: "Kotlin and Compose Desktop provide the application's graphical interface."
                 },
                 {
                   title: "Use JGit for Git operations",
-                  description:
-                    "JGit provides integration with Git repositories inside the application.",
+                  description: "JGit provides integration with Git repositories inside the application."
                 },
                 {
                   title: "Present actions in plain language",
                   description:
-                    "The interface organizes operations such as status, branches, stash and diff without requiring commands to be typed into a terminal.",
-                },
+                    "The interface organizes operations such as status, branches, stash and diff without requiring commands to be typed into a terminal."
+                }
               ],
-              outcome:
-                "The project provides a desktop interface for Git operations with plain-language actions.",
+              outcome: "The project provides a desktop interface for Git operations with plain-language actions."
             },
             stack: ["Kotlin", "Compose Desktop", "JGit"],
             link: "https://github.com/fabisiakeduardo/bananagit",
-            linkLabel: "github.com/fabisiakeduardo/bananagit",
+            linkLabel: "github.com/fabisiakeduardo/bananagit"
           },
           {
             name: "Singr",
@@ -1080,26 +1155,22 @@ export const content = {
               decisions: [
                 {
                   title: "Allow self-hosting",
-                  description:
-                    "The person responsible for a Discord server can run the bot themselves.",
+                  description: "The person responsible for a Discord server can run the bot themselves."
                 },
                 {
                   title: "Use slash commands",
-                  description:
-                    "Slash commands provide the control interface inside Discord.",
+                  description: "Slash commands provide the control interface inside Discord."
                 },
                 {
                   title: "Separate integration and playback",
-                  description:
-                    "JDA integrates the bot with Discord, while LavaPlayer handles audio playback.",
-                },
+                  description: "JDA integrates the bot with Discord, while LavaPlayer handles audio playback."
+                }
               ],
-              outcome:
-                "Singr provides music playback in Discord voice channels controlled through slash commands.",
+              outcome: "Singr provides music playback in Discord voice channels controlled through slash commands."
             },
             stack: ["Java", "JDA", "LavaPlayer"],
             link: "https://github.com/fabisiakeduardo/Singr",
-            linkLabel: "github.com/fabisiakeduardo/Singr",
+            linkLabel: "github.com/fabisiakeduardo/Singr"
           },
           {
             name: "CDN",
@@ -1115,201 +1186,237 @@ export const content = {
               decisions: [
                 {
                   title: "Provide a JSON API",
-                  description:
-                    "The API brings media upload and serving operations together.",
+                  description: "The API brings media upload and serving operations together."
                 },
                 {
                   title: "Require an API key",
-                  description:
-                    "Key-based authentication protects access to the API operations.",
+                  description: "Key-based authentication protects access to the API operations."
                 },
-                {
-                  title: "Configure file limits",
-                  description:
-                    "File limits can be adjusted for an installation.",
-                },
+                { title: "Configure file limits", description: "File limits can be adjusted for an installation." }
               ],
               outcome:
-                "The project provides a Laravel API for receiving and serving images and videos with key-based authentication and configurable limits.",
+                "The project provides a Laravel API for receiving and serving images and videos with key-based authentication and configurable limits."
             },
             stack: ["Laravel", "PHP"],
             link: "https://github.com/fabisiakeduardo/CDN",
-            linkLabel: "github.com/fabisiakeduardo/CDN",
+            linkLabel: "github.com/fabisiakeduardo/CDN"
           },
           {
             name: "url-shortener",
             slug: "url-shortener",
             category: "UTILITY · LINKS",
-            description:
-              "Straight-to-the-point URL shortener: paste a URL, get a short link.",
+            description: "Straight-to-the-point URL shortener: paste a URL, get a short link.",
             caseStudy: {
-              problem:
-                "Sharing long addresses can be inconvenient when a short link is enough.",
-              approach:
-                "url-shortener is a small Laravel application with SQLite that turns a URL into a short link.",
+              problem: "Sharing long addresses can be inconvenient when a short link is enough.",
+              approach: "url-shortener is a small Laravel application with SQLite that turns a URL into a short link.",
               decisions: [
                 {
                   title: "Keep the scope small",
                   description:
-                    "The application focuses on shortening a URL without presenting features beyond that purpose.",
+                    "The application focuses on shortening a URL without presenting features beyond that purpose."
                 },
                 {
                   title: "Use Laravel for the application",
-                  description:
-                    "Laravel provides the web application framework.",
+                  description: "Laravel provides the web application framework."
                 },
-                {
-                  title: "Persist data in SQLite",
-                  description:
-                    "SQLite is used as the application's database.",
-                },
+                { title: "Persist data in SQLite", description: "SQLite is used as the application's database." }
               ],
-              outcome:
-                "The result is a small application for generating short links from URLs.",
+              outcome: "The result is a small application for generating short links from URLs."
             },
             stack: ["Laravel", "SQLite", "Tailwind CSS"],
             link: "https://github.com/fabisiakeduardo/url-shortener",
-            linkLabel: "github.com/fabisiakeduardo/url-shortener",
-          },
-        ],
-      },
+            linkLabel: "github.com/fabisiakeduardo/url-shortener"
+          }
+        ]
+      }
     },
     experience: {
       heading: "Experience",
+      intro: {
+        role: "Independent Software Engineer (Self-employed, Contract)",
+        period: "Nov 2023 - Present | Remote",
+        text:
+          "Direct contract projects for clients in Brazil, owning backend, frontend, Docker, CI/CD and production operations."
+      },
       items: [
         {
           company: "Preço Local",
-          role: "Software Engineer",
           period: "NOV 2025 → MAY 2026",
           bullets: [
-            "REST API from scratch in Node.js/TypeScript for catalogs, pricing and search engines",
-            "Distributed Redis caching cutting latency on recurring searches",
-            "Geolocation and city-based search with results ordered by proximity",
-            "Cross-platform React Native mobile app with responsive UI",
-            "Dockerized services with CI/CD; published on Google Play and the App Store",
+            "Built the entire product solo for a client: Node.js, TypeScript and PostgreSQL API, React Native (Expo) mobile app and React with Vite merchant panel.",
+            "Implemented geographic search with Redis and a ranking model combining distance, price, popularity and user preferences.",
+            "Built store tools for products, prices, stock and promotions alongside consumer search by city or region, offer comparison and favorites.",
+            "Managed infrastructure, Docker, CI/CD and publishing on the App Store and Google Play under the client's accounts; concluded participation after delivery."
           ],
-          tags: ["Node.js", "TypeScript", "React Native", "Redis", "PostgreSQL", "Docker", "Geolocation", "CI/CD"],
+          tags:
+            ["Node.js", "TypeScript", "PostgreSQL", "Redis", "React Native", "Expo", "React", "Vite", "Docker", "CI/CD"],
           links: [
-            {
-              label: "Google Play",
-              url: "https://play.google.com/store/apps/details?id=com.anonymous.consultapreco",
-            },
-            {
-              label: "App Store",
-              url: "https://apps.apple.com/br/app/pre%C3%A7o-local/id6757374197",
-            },
-          ],
+            { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.anonymous.consultapreco" },
+            { label: "App Store", url: "https://apps.apple.com/br/app/pre%C3%A7o-local/id6757374197" }
+          ]
         },
         {
           company: "Sky Store",
-          role: "Software Engineer",
           period: "JUN 2025 → NOV 2025",
           bullets: [
-            "Node.js and PostgreSQL backend services for the digital products e-commerce",
-            "RabbitMQ queues and Redis caching for high-throughput async processing",
-            "React storefront frontend and Amazon S3 file storage",
-            "Lua scripts and FiveM server mechanics connected to APIs and backend services",
-            "Admin panels and internal tools for user management and operations",
+            "Built a digital-goods e-commerce platform solo for game keys, streaming subscriptions and download links using Node.js, Express, React, Next.js, PostgreSQL, Prisma and AWS.",
+            "Implemented asynchronous order fulfillment with RabbitMQ, releasing a stocked key or download link automatically after payment confirmation.",
+            "Added inventory tracking that switches products to sold out automatically once keys run out, plus transactional emails and Amazon S3 media storage.",
+            "Built an admin panel for products, pricing, homepage layout and orders, and ran deployments until leaving before the final phase."
           ],
-          tags: ["Node.js", "React", "PostgreSQL", "Redis", "RabbitMQ", "AWS S3", "Lua", "FiveM", "Linux"],
-          links: [
-            { label: "SkyStore", url: "https://skystore.com.br" },
-            { label: "Americanópolis", url: "https://americanopolisroleplay.com" },
+          tags:
+            ["Node.js", "Express", "React", "Next.js", "PostgreSQL", "Prisma", "RabbitMQ", "AWS S3", "Docker", "CI/CD"],
+          links: []
+        },
+        {
+          company: "AmericanoPolis Roleplay",
+          period: "APR 2025 → AUG 2025",
+          bullets: [
+            "Architected a custom FiveM multiplayer server for GTA V from scratch as the sole programmer, for the same client behind Sky Store and Rituais de Axé.",
+            "Built server-side integrations in Lua alongside a connected web player portal for managing multiple characters and vehicles.",
+            "Implemented VIP and gem purchases with automatic in-game activation and collaborated with a 3D artist I brought in for maps and visual assets, delivering the complete server."
           ],
+          tags: ["FiveM", "Lua", "Web Portal"],
+          links: []
         },
         {
           company: "Rituais de Axé",
-          role: "Software Engineer",
           period: "SEP 2024 → JUN 2025",
           bullets: [
-            "Payment architecture with instant Pix and automated enrollment on confirmation",
-            "Node.js REST APIs for student workflows and administrative endpoints",
-            "Background jobs for payment status checks and enrollment triggers",
-            "JWT authentication with RBAC protecting course content and user data",
-            "Course media on Amazon S3; internal tools (photo time-tracking, vacations, automations)",
+            "Built and operated an online course and educational content platform solo with Next.js, React, Node.js, Express, PostgreSQL, Prisma, Redis and AWS.",
+            "Implemented payments via Pix, card and boleto with automatic course unlock after confirmation, 30-day access plans, renewals and transactional emails.",
+            "Added passwordless sign-in via email code, Amazon S3 storage for course videos and e-books, and Redis caching for customer data.",
+            "Built an admin panel with role-based access control (RBAC) and managed infrastructure, deployments and production operations before handoff."
           ],
-          tags: ["Node.js", "React", "Redis", "AWS S3", "JWT", "RBAC", "Pix", "PostgreSQL"],
-          links: [
-            { label: "Rituais de Axé", url: "https://rituaisdeaxes.com" },
-          ],
+          tags: ["Next.js", "React", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "AWS S3", "RBAC", "Pix"],
+          links: []
         },
         {
-          company: "Document Search & Query Platform",
-          role: "Full-Stack Developer",
-          period: "DEC 2022 → SEP 2024",
+          company: "Data Search Platform (Confidential Client)",
+          period: "NOV 2023 → SEP 2024",
           bullets: [
-            "Search services in Java with low-latency APIs for complex document queries",
-            "Decomposition of the legacy monolith into independent microservices",
-            "High-volume indexing pipelines and async messaging with RabbitMQ",
-            "Distributed Redis caching and PostgreSQL query tuning under load",
-            "Java/PHP → Laravel modernization, automated test suites and CI/CD pipelines",
+            "Handled most of the development alongside one other developer, first fixing and extending an existing plain PHP 8 and MySQL system with search APIs before replacing it in Node.js, Express, React, Next.js, PostgreSQL and Redis.",
+            "Designed a runtime plugin architecture for query modules with inter-module dependencies, normalizing responses from paid external APIs, custom Puppeteer scrapers and databases into a single pipeline with retries and failure handling.",
+            "Implemented transactional credit debits in PostgreSQL so accounts are charged only after a successful query, paired with JWT authentication and an admin panel with permissions.",
+            "Added per-module and per-account query limits, CAPTCHA, bot detection and security vulnerability fixes in production.",
+            "Managed infrastructure and deployments as the platform reached over 5,000 customers, optimizing specific slow query cases from roughly 10s to 5s and from roughly 30s to 10s."
           ],
-          tags: ["Java", "PostgreSQL", "Redis", "RabbitMQ", "Microservices", "PHP", "Laravel", "CI/CD"],
-          links: [],
-        },
-      ],
+          tags:
+            ["Node.js", "Express", "React", "Next.js", "PostgreSQL", "Redis", "Puppeteer", "PHP 8", "MySQL", "JWT"],
+          links: []
+        }
+      ]
     },
     stack: {
       heading: "Stack",
+      short: ["languages", "frameworks", "data", "infra", "auth"],
+      intro: "What I work with. For the full list, type `neofetch` in the terminal above.",
       groups: [
         {
           name: "Languages",
-          items: ["JavaScript", "TypeScript", "Java", "Python", "PHP", "Ruby", "Kotlin", "Lua"],
+          items: ["TypeScript", "JavaScript", "PHP", "Java", "Ruby", "Kotlin", "Rust", "Elixir", "Lua"]
         },
         {
           name: "Frameworks & libs",
-          items: ["Node.js", "Express.js", "Spring Boot", "Laravel", "Rails", "React", "Next.js", "React Native", "Bun", "Elysia", "Tailwind CSS"],
+          items: [
+            "Node.js",
+            "Express.js",
+            "Bun",
+            "Elysia",
+            "React",
+            "Next.js",
+            "React Native",
+            "Expo",
+            "Vite",
+            "Vue.js",
+            "TanStack Start",
+            "Tailwind CSS",
+            "Rails",
+            "Laravel"
+          ]
         },
         {
           name: "Data & messaging",
-          items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "Firestore", "RabbitMQ", "Kafka", "BullMQ"],
-        },
-        {
-          name: "AI",
-          items: ["Claude Code", "Devin IDE", "Prompt Engineering", "OpenDesign"],
+          items: ["PostgreSQL", "Redis", "RabbitMQ", "BullMQ", "Prisma", "Drizzle ORM", "MySQL", "MongoDB", "SQLite"]
         },
         {
           name: "Infra & DevOps",
-          items: ["AWS", "Docker", "Linux (Arch)", "GitHub Actions", "Proxmox", "Nginx", "Apache", "Git", "CI/CD"],
+          items: ["AWS (S3)", "Docker", "Linux (Arch)", "Git", "CI/CD", "GitHub Actions", "Proxmox", "Nginx", "MinIO"]
         },
         {
-          name: "Practices & protocols",
-          items: ["REST APIs", "GraphQL", "gRPC", "WebSocket", "JWT", "OIDC", "Microservices", "Agile methodologies"],
-        },
-      ],
+          name: "Auth, payments & practices",
+          items: ["REST APIs", "OIDC", "JWT", "2FA", "RBAC", "Stripe", "Pix", "Unit & integration testing", "Scrum"]
+        }
+      ]
     },
     about: {
       heading: "About",
-      body: "Software engineer from Rio Grande do Sul, Brazil, focused on backend and distributed systems with full-stack range. I work across the whole product lifecycle: architecture, APIs, data, cloud infrastructure and deploy. I like the border between engineering, product and business: understanding the problem behind the feature and building what makes sense technically and as a product.",
+      body:
+        "I've spent the past 3 years working independently under contract for clients in Brazil, usually as the sole or main developer on each product. My day-to-day work runs from database design and REST APIs to web or mobile interfaces, Docker, CI/CD and production operations. Along the way, I helped rebuild a data search platform that grew past 5,000 customers and shipped a price-comparison app to the App Store and Google Play. Node.js, TypeScript and PostgreSQL are my main tools, and I'm comfortable picking up other stacks and working fully in English.",
       facts: [
         { label: "Base", value: "Rio Grande do Sul, Brazil" },
         { label: "Education", value: "B.S. in Computer Science, Universidade Regional Integrada (2024 - 2027)" },
         { label: "Languages", value: "Native Portuguese, professional English" },
-        { label: "Focus", value: "APIs, distributed systems, messaging, payments" },
+        { label: "Focus", value: "Backend APIs, Payments & Credits, Async Queues, Search & Data Modeling" }
+      ]
+    },
+    security: {
+      heading: "Learning to defend what I build",
+      shippedLabel: "already in my work",
+      learningLabel: "studying now",
+      shipped: [
+        {
+          key: "identity",
+          text:
+            "Implemented a full OIDC Identity Provider with Authorization Code Flow, JWT, JWKS, token introspection, 2FA and session management.",
+          href: "/projects/vianova"
+        },
+        {
+          key: "credits",
+          text:
+            "Implemented transactional credit debits in PostgreSQL so accounts are charged only after a successful query, paired with JWT authentication and an admin panel with permissions.",
+          href: "/#experience"
+        },
+        {
+          key: "payments",
+          text:
+            "Implemented payments via Pix, card and boleto with automatic course unlock after confirmation, 30-day access plans, renewals and transactional emails.",
+          href: "/#experience"
+        },
+        {
+          key: "hardening",
+          text:
+            "Added per-module and per-account query limits, CAPTCHA, bot detection and security vulnerability fixes in production.",
+          href: "/#experience"
+        }
       ],
+      learning: ["Offensive security & pentesting"]
     },
     blog: {
       heading: "Blog",
       intro: "What I build, learn and break along the way.",
       readMore: "Read post",
       ptOnly: "post in pt-BR",
-      backToBlog: "Back to blog",
+      backToBlog: "Back to blog"
     },
     footer: {
       heading: "Let's build something?",
-      note: "Open to remote or relocation opportunities as a backend or full-stack engineer.",
+      copy: "Copy email",
+      copied: "Copied",
+      note:
+        "Open only to 100% remote opportunities in Brazil or abroad as a Backend or Full Stack Software Engineer, working fully in English.",
       email: "eduardofabisiak@proton.me",
       socials: [
         { label: "GitHub", url: "https://github.com/fabisiakeduardo" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/eduardofabisiak" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/eduardofabisiak" }
       ],
       location: "Rio Grande do Sul · Brazil",
-      copyright: '$ echo "© 2026 Eduardo Fabisiak"',
+      copyright: "$ echo \"© 2026 Eduardo Fabisiak\""
     },
     notFound: {
       error: "no such file or directory",
       hint: "This page doesn't exist, or hasn't been written yet.",
-      back: "$ cd ~",
-    },
+      back: "$ cd ~"
+    }
   },
 };

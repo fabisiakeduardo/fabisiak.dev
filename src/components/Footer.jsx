@@ -1,65 +1,65 @@
 "use client";
 
 import { useLang } from "./LangProvider";
-import Reveal from "./Reveal";
-import { ArrowUpRight } from "./Icons";
+import CopyEmail from "./CopyEmail";
+import { ArrowUpRight, GitHub, LinkedIn } from "./Icons";
 
 export default function Footer() {
   const { t } = useLang();
-  const lines = [
-    { cmd: "mail", value: t.footer.email, url: `mailto:${t.footer.email}` },
-    ...t.footer.socials.map((s) => ({
-      cmd: "open",
-      value: s.url.replace("https://", "").replace("www.", ""),
-      url: s.url,
-    })),
-  ];
 
   return (
-    <footer id="contact" className="relative scroll-mt-14 overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[60vh] bg-[radial-gradient(70%_60%_at_50%_100%,rgba(158,197,255,0.11)_0%,transparent_70%)]" />
-      <div className="relative mx-auto max-w-[1440px] px-6 pt-28 md:px-10 md:pt-40">
-        <Reveal>
-          <h2 className="max-w-3xl text-[clamp(2.5rem,6.5vw,5.5rem)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-            {t.footer.heading}
-          </h2>
-          <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-pretty text-dim">{t.footer.note}</p>
-        </Reveal>
+    <footer id="contact" className="relative scroll-mt-20 overflow-hidden pb-10 pt-20 md:pt-28">
+      {/* Subtle breathing golden horizon arc echoing Gargantua's photon ring */}
+      <div
+        className="horizon-arc pointer-events-none absolute inset-x-0 bottom-0 h-[56vh] bg-[radial-gradient(65%_72%_at_50%_104%,rgb(255_180_84/0.14)_0%,rgb(255_120_40/0.05)_36%,transparent_72%)]"
+        aria-hidden="true"
+      />
+      <svg
+        viewBox="0 0 1440 260"
+        fill="none"
+        className="horizon-arc pointer-events-none absolute inset-x-0 bottom-0 w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M-120 260 Q720 40 1560 260"
+          stroke="url(#footer-arc)"
+          strokeWidth="1"
+        />
+        <defs>
+          <linearGradient id="footer-arc" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="white" stopOpacity="0" />
+            <stop offset="50%" stopColor="#ffb454" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+      </svg>
 
-        <Reveal delay={0.08}>
-          <ul className="mt-14 space-y-3 font-mono text-[15px] md:text-base">
-            {lines.map((line) => (
-              <li key={line.url}>
-                <a
-                  href={line.url}
-                  target={line.url.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-3 text-dim transition-colors duration-300 hover:text-accent"
-                >
-                  <span className="text-accent">$</span>
-                  <span>
-                    {line.cmd} <span className="text-ink transition-colors group-hover:text-accent">{line.value}</span>
-                  </span>
-                  <ArrowUpRight className="opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </a>
-              </li>
-            ))}
-            <li className="pt-2 text-accent" aria-hidden="true">
-              $ <span className="cursor-blink text-ink">▮</span>
-            </li>
-          </ul>
-        </Reveal>
+      <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
+        <div className="reveal-line mb-20 h-px w-full bg-line" aria-hidden="true" />
 
-        <div
-          className="mask-fade-b pointer-events-none mt-28 select-none overflow-hidden whitespace-nowrap font-light leading-[0.8] tracking-[-0.04em] text-void-3"
-          style={{ fontSize: "clamp(56px, 13vw, 240px)" }}
-          aria-hidden="true"
-        >
-          FABISIAK.DEV
+        <h2 className="max-w-[20ch] text-[clamp(2.75rem,6.8vw,5.75rem)] leading-[0.98] tracking-[-0.04em] text-starlight">
+          <span className="dia">{t.footer.heading}</span>
+        </h2>
+        <p className="reveal mt-6 max-w-[50ch] text-lg leading-[1.58] text-moon" style={{ "--d": "80ms" }}>
+          {t.footer.note}
+        </p>
+
+        <div className="reveal mt-10 flex flex-wrap items-center gap-3" style={{ "--d": "150ms" }}>
+          <CopyEmail variant="primary" />
+          {t.footer.socials.map((social) => {
+            const Icon = social.label.toLowerCase().includes("github") ? GitHub : LinkedIn;
+            return (
+              <a key={social.label} href={social.url} target="_blank" rel="noreferrer" className="btn btn-ghost group">
+                <Icon className="h-4 w-4 text-moon transition-colors group-hover:text-starlight" />
+                {social.label}
+                <ArrowUpRight className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            );
+          })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-7 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-          <p className="normal-case tracking-normal">{t.footer.copyright}</p>
+        <div className="mt-24 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[12.5px] text-dust">
+          <p>{t.footer.copyright}</p>
           <p>{t.footer.location}</p>
         </div>
       </div>

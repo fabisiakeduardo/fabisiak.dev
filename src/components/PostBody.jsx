@@ -10,29 +10,24 @@ export default function PostBody({ post }) {
   const ptOnly = lang === "en" && !post.en;
 
   return (
-    <div className="px-6 pb-28 pt-32 md:pt-44">
-      <article className="mx-auto max-w-3xl">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-[13px] text-dim transition-colors hover:text-accent"
-        >
-          <ArrowLeft />
+    <div className="px-6 pb-24 pt-28 md:px-10 md:pt-36">
+      <article className="mx-auto max-w-[68ch]">
+        <Link href="/blog" className="font-mono text-[13.5px] text-dust hover:text-starlight">
           {t.blog.backToBlog}
         </Link>
-        <p className="tabular mt-12 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-          {meta.date} · {meta.readingTime}
-          {ptOnly ? ` · ${t.blog.ptOnly}` : ""}
+
+        <p className="tabular mt-10 font-mono text-[13px] text-dust">
+          <time dateTime={meta.date}>{meta.date}</time> ({meta.readingTime}
+          {ptOnly ? `, ${t.blog.ptOnly}` : ""})
         </p>
-        <h1 className="mt-5 text-4xl font-light leading-[1.05] tracking-[-0.03em] text-ink md:text-6xl">
+        <h1 className="mt-3 text-[clamp(2.25rem,5.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
           {meta.title}
         </h1>
         {meta.tags?.length > 0 && (
-          <p className="mt-6 font-mono text-[12px] text-dim">{meta.tags.join(" · ")}</p>
+          <p className="mt-5 font-mono text-[13px] text-dust">{meta.tags.join(", ")}</p>
         )}
-        <div
-          className="post-content mt-12 max-w-[55ch] border-t border-line pt-10"
-          dangerouslySetInnerHTML={{ __html: meta.html }}
-        />
+
+        <div className="post-content mt-10" dangerouslySetInnerHTML={{ __html: meta.html }} />
       </article>
     </div>
   );

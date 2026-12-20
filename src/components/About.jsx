@@ -1,34 +1,47 @@
 "use client";
 
 import { useLang } from "./LangProvider";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
+import { Cpu, Globe, GraduationCap, MapPin } from "./Icons";
 
+const factIcons = [MapPin, GraduationCap, Globe, Cpu];
+
+// Wide editorial manifesto statement with crisp iconized facts strip.
 export default function About() {
   const { t } = useLang();
 
   return (
-    <section id="about" className="scroll-mt-14 py-28 md:py-40">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-6 md:grid-cols-12 md:px-10">
-        <Reveal className="md:col-span-7">
-          <SectionHeading>{t.about.heading}</SectionHeading>
-          <p className="mt-10 max-w-[60ch] text-xl font-light leading-relaxed text-ink/90 md:text-2xl">
+    <section id="about" className="relative scroll-mt-20 py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+        <div className="pt-8 md:pt-12">
+          <div className="flex items-center justify-between">
+            <h2 className="font-mono text-[12.5px] text-dust">
+              <span className="dia">{t.about.heading}</span>
+            </h2>
+            <span className="font-mono text-[11px] text-white/25" aria-hidden="true">
+              +
+            </span>
+          </div>
+
+          <p className="reveal mt-8 max-w-[38ch] text-[clamp(1.45rem,2.6vw,2.35rem)] leading-[1.32] tracking-[-0.028em] text-starlight/95">
             {t.about.body}
           </p>
-        </Reveal>
 
-        <Reveal className="md:col-span-4 md:col-start-9 md:pt-24" delay={0.08}>
-          <dl className="border-b border-line">
-            {t.about.facts.map((fact) => (
-              <div key={fact.label} className="border-t border-line py-5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
-                  {fact.label}
-                </dt>
-                <dd className="mt-2 leading-relaxed text-ink">{fact.value}</dd>
-              </div>
-            ))}
+          <div className="reveal-line mt-16 h-px w-full bg-line" aria-hidden="true" />
+          <dl className="grid gap-x-10 gap-y-6 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {t.about.facts.map((fact, i) => {
+              const Icon = factIcons[i] ?? Globe;
+              return (
+                <div key={fact.label} className="reveal min-w-0" style={{ "--d": `${i * 70}ms` }}>
+                  <dt className="flex items-center gap-2 font-mono text-[12px] text-dust">
+                    <Icon className="h-3.5 w-3.5 text-moon/80" />
+                    <span>{fact.label}</span>
+                  </dt>
+                  <dd className="mt-2 text-[15px] leading-[1.5] text-moon">{fact.value}</dd>
+                </div>
+              );
+            })}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

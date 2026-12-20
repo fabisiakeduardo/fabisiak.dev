@@ -2,38 +2,73 @@
 
 import { useEffect, useRef } from "react";
 
-export default function Starfield({ className = "" }) {
+// Ultra-quiet deep-space starfield: tiny 1px pinpoints on pure black so body
+// typography always stays crisp and legible without noisy sprite halos.
+const TAU = Math.PI * 2;
+const PAD = 60;
+
+export default function Starfield() {
   const ref = useRef(null);
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return undefined;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
 
     let w = 0;
     let h = 0;
-    let raf = 0;
+    let deep = null;
     let stars = [];
-    let meteors = [];
-    let nextMeteor = 0;
+    let raf = 0;
     let scrollY = window.scrollY;
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-    const spawn = () => {
-      stars = [];
-      const count = Math.round((w * h) / 2600);
-      for (let i = 0; i < count; i++) {
-        const depth = Math.random();
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * (h * 1.6),
-          r: 0.3 + depth * 1.1,
-          a: 0.25 + depth * 0.6,
-          depth,
-          phase: Math.random() * Math.PI * 2,
-          tw: 0.4 + Math.random() * 1.2,
-          warm: Math.random() < 0.12,
-        });
+    const buildDeep = () => {
+      const W = w + PAD * 2;
+      const H = h + PAD * 2;
+      deep = document.createElement("canvas");
+      deep.width = W;
+      deep.height = H;
+      const g = deep.getContext("2d");
+
+      // Sparse, fine pinpoint field stars — quiet and restrained.
+      const area = W * H;
+      const layer = (count, size, aMin, aMax) => {
+        for (let i = 0; i < count; i += 1) {
+          const a = aMin + Math.random() * (aMax - aMin);
+          g.fillStyle = `rgba(228, 236, 255, ${a})`;
+          g.fillRect(Math.random() * W, Math.random() * H, size, size);
+        }
+      };
+      layer(area / 12000, 1, 0.08, 0.22);
+      layer(area / 36000, 1.3, 0.18, 0.34);
+
+      stars = Array.from({ length: Math.round(area / 95000) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.75 + Math.random() * 0.45,
+        a: 0.22 + Math.random() * 0.24,
+        phase: Math.random() * TAU,
+        tw: 0.5 + Math.random() * 1.2,
+      }));
+    };
+
+    const draw = (now) => {
+      const t = now / 1000;
+      ctx.clearRect(0, 0, w, h);
+      const lift = Math.min(scrollY, 2000);
+      ctx.drawImage(deep, -PAD + pointer.x * 6, -PAD + pointer.y * 6 - lift * 0.03);
+      const ox = pointer.x * 12;
+      const oy = pointer.y * 12 - lift * 0.06;
+      for (const s of stars) {
+        const tw = reduce ? 1 : 0.6 + 0.4 * Math.sin(t * s.tw + s.phase);
+        ctx.fillStyle = `rgba(240, 246, 255, ${s.a * tw})`;
+        ctx.beginPath();
+        ctx.arc(s.x + ox, s.y + oy, s.r, 0, TAU);
+        ctx.fill();
       }
     };
 
@@ -46,61 +81,13 @@ export default function Starfield({ className = "" }) {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      spawn();
-    };
-
-    const draw = (now) => {
-      ctx.clearRect(0, 0, w, h);
-      const t = now / 1000;
-      const docH = Math.max(1, document.documentElement.scrollHeight - h);
-      const progress = Math.min(1, scrollY / docH);
-
-      for (const s of stars) {
-        const py = (s.y - progress * h * 0.6 * (0.3 + s.depth)) % (h * 1.6);
-        const y = py < 0 ? py + h * 1.6 : py;
-        if (y > h + 2) continue;
-        const twinkle = reduce ? 1 : 0.75 + 0.25 * Math.sin(t * s.tw + s.phase);
-        ctx.globalAlpha = s.a * twinkle;
-        ctx.fillStyle = s.warm ? "#ffe9c9" : "#dde7ff";
-        ctx.beginPath();
-        ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!reduce) {
-        if (now > nextMeteor && meteors.length === 0) {
-          meteors.push({
-            x: w * (0.2 + Math.random() * 0.7),
-            y: h * Math.random() * 0.4,
-            vx: -(6 + Math.random() * 4),
-            vy: 3 + Math.random() * 2,
-            life: 0,
-            dur: 55 + Math.random() * 25,
-          });
-          nextMeteor = now + 9000 + Math.random() * 14000;
-        }
-        meteors = meteors.filter((m) => m.life < m.dur);
-        for (const m of meteors) {
-          m.life += 1;
-          m.x += m.vx;
-          m.y += m.vy;
-          const k = 1 - m.life / m.dur;
-          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
-          grad.addColorStop(0, `rgba(221,231,255,${0.9 * k})`);
-          grad.addColorStop(1, "rgba(221,231,255,0)");
-          ctx.globalAlpha = 1;
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14);
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
+      buildDeep();
+      if (reduce) draw(0);
     };
 
     const loop = (now) => {
+      pointer.x += (pointer.tx - pointer.x) * 0.05;
+      pointer.y += (pointer.ty - pointer.y) * 0.05;
       draw(now);
       raf = requestAnimationFrame(loop);
     };
@@ -109,10 +96,15 @@ export default function Starfield({ className = "" }) {
       scrollY = window.scrollY;
       if (reduce) draw(0);
     };
+    const onPointer = (event) => {
+      pointer.tx = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.ty = (event.clientY / window.innerHeight) * 2 - 1;
+    };
 
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
     if (reduce) draw(0);
     else raf = requestAnimationFrame(loop);
 
@@ -120,24 +112,9 @@ export default function Starfield({ className = "" }) {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onPointer);
     };
   }, []);
 
-  return (
-    <>
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(90% 50% at 50% 115%, rgba(158,197,255,0.13) 0%, transparent 65%), radial-gradient(45% 55% at 78% 18%, rgba(120,155,235,0.11) 0%, transparent 70%), radial-gradient(35% 45% at 15% 85%, rgba(120,155,235,0.07) 0%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-      <canvas
-        ref={ref}
-        className={`pointer-events-none fixed inset-0 -z-10 ${className}`}
-        aria-hidden="true"
-      />
-    </>
-  );
+  return <canvas ref={ref} className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />;
 }

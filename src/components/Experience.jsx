@@ -1,68 +1,83 @@
 "use client";
 
 import { useLang } from "./LangProvider";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight, BriefcaseIcon } from "./Icons";
+import { TechIcon } from "./TechIcon";
 
+// Sticky left overview paired with scrolling contract entries and iconized tech badges.
 export default function Experience() {
   const { t } = useLang();
 
   return (
-    <section id="experience" className="scroll-mt-14 py-28 md:py-40">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10">
-        <Reveal>
-          <SectionHeading>{t.experience.heading}</SectionHeading>
-        </Reveal>
+    <section id="experience" className="relative scroll-mt-20 py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+        <div className="reveal-line h-px w-full bg-line" aria-hidden="true" />
 
-        <div className="mt-16 border-b border-line md:mt-20">
-          {t.experience.items.map((job, i) => (
-            <Reveal key={job.company} delay={i * 0.04}>
-              <article className="grid gap-6 border-t border-line py-10 md:grid-cols-[260px_1fr] md:gap-10 md:py-14">
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em]">
-                  <p className="tabular text-ink">{job.period}</p>
-                  <p className="mt-2 text-dim">{job.role}</p>
+        <div className="grid gap-12 pt-14 md:pt-16 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <h2 className="title">
+              <span className="dia">{t.experience.heading}</span>
+            </h2>
+            <div className="reveal" style={{ "--d": "80ms" }}>
+              <p className="mt-6 flex items-start gap-2.5 text-[18px] leading-snug tracking-[-0.015em] text-starlight">
+                <BriefcaseIcon className="mt-1 h-4 w-4 shrink-0 text-ember" />
+                <span>{t.experience.intro.role}</span>
+              </p>
+              <p className="tabular mt-2 font-mono text-[12px] text-dust">{t.experience.intro.period}</p>
+              <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-moon">{t.experience.intro.text}</p>
+            </div>
+          </div>
+
+          <ol className="border-t border-line lg:col-span-8">
+            {t.experience.items.map((job, i) => (
+              <li
+                key={job.company}
+                className="reveal border-b border-line py-9 first:pt-8"
+                style={{ "--d": `${Math.min(i, 3) * 60}ms` }}
+              >
+                <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
+                  <h3 className="text-2xl tracking-[-0.025em] text-starlight md:text-[1.75rem]">{job.company}</h3>
+                  <p className="tabular font-mono text-[12px] text-dust">{job.period}</p>
                 </div>
-                <div>
-                  <h3 className="text-balance text-2xl font-normal tracking-tight text-ink md:text-3xl">
-                    {job.company}
-                  </h3>
-                  <ul className="mt-5 max-w-[68ch] space-y-2.5">
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-3 leading-relaxed text-dim">
-                        <span className="mt-[0.1em] font-mono text-accent" aria-hidden="true">
-                          $
-                        </span>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 font-mono text-[12px]">
-                    <p className="text-dim">
-                      {job.tags.map((tag, j) => (
-                        <span key={tag}>
-                          {j > 0 && <span className="text-faint">{" · "}</span>}
-                          {tag}
-                        </span>
-                      ))}
-                    </p>
-                    {job.links.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-accent/80 transition-colors duration-300 hover:text-accent"
+
+                <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.6] text-moon">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {job.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[11.5px] text-moon"
                       >
-                        {link.label}
-                        <ArrowUpRight />
-                      </a>
+                        <TechIcon name={tag} className="h-3.5 w-3.5" />
+                        {tag}
+                      </span>
                     ))}
                   </div>
+                  {job.links.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-4 font-mono text-[12px]">
+                      {job.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group/link inline-flex items-center gap-1 text-ion underline decoration-ion/35 underline-offset-4 transition-colors hover:text-starlight hover:decoration-starlight/70"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </article>
-            </Reveal>
-          ))}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
