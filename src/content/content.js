@@ -100,12 +100,12 @@ export const content = {
           slug: "mitsy",
           category: "DISCORD · COMUNIDADE",
           description:
-            "Bot de gerenciamento de comunidades no Discord com dashboard web em Vue.js que passou de 1.000 servidores e recebeu verificação oficial do Discord. Desenvolvido entre 2020 e 2023, evoluindo de Java para TypeScript com biblioteca própria de slash commands e PostgreSQL.",
+            "Bot de gerenciamento de comunidades no Discord com dashboard web em Vue.js que passou de 1.000 servidores e recebeu verificação oficial do Discord. Desenvolvido entre 2020 e 2023, evoluindo de Java para Node.js com serviços em gRPC e depois TypeScript com biblioteca própria de slash commands e PostgreSQL.",
           caseStudy: {
             problem:
               "Comunidades no Discord precisavam reunir moderação, configuração por servidor, perfis, badges, diversão e economia virtual em um só bot, com um dashboard web para facilitar o gerenciamento.",
             approach:
-              "Construí e evoluí o bot e o painel em Vue.js ao longo de três anos, colaborando com uma comunidade de mais de 100 pessoas, mais de 10 moderadores, artistas e outro desenvolvedor. Conforme o uso cresceu, refiz a base técnica para manter a evolução sustentável.",
+              "Construí e evoluí o bot e o painel em Vue.js ao longo de três anos, colaborando com uma comunidade de mais de 100 pessoas, mais de 10 moderadores, artistas e outro desenvolvedor. Conforme o produto cresceu, evoluí tanto a stack quanto a arquitetura, separando serviços com gRPC na fase em Node.js antes de migrar para TypeScript e PostgreSQL.",
             decisions: [
               {
                 description:
@@ -115,12 +115,16 @@ export const content = {
               {
                 description:
                   "Migrei o banco de dados de MongoDB para PostgreSQL para organizar configurações por servidor, perfis, badges e economia virtual."
+              },
+              {
+                description:
+                  "Durante a fase em Node.js do Mitsy (2020 a 2023), dividi o projeto em quatro serviços (API global, backend do bot do Discord, gerador de imagens e bot auxiliar do servidor de suporte do próprio Mitsy), usando gRPC para estruturar a comunicação entre a API global, o bot e o gerador de imagens."
               }
             ],
             outcome:
               "O Mitsy passou de 1.000 servidores e obteve a verificação oficial do Discord. Teve apoio inicial de 5 pessoas no Catarse e depois um plano premium, até ser encerrado em 2023 porque a receita não cobria os custos de operação."
           },
-          stack: ["TypeScript", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
+          stack: ["TypeScript", "Node.js", "gRPC", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
           links: [
             { label: "top.gg/bot/762476895202967563", url: "https://top.gg/bot/762476895202967563" },
             { label: "catarse.me/mitsy", url: "https://www.catarse.me/mitsy" }
@@ -534,7 +538,7 @@ export const content = {
         role: "Engenheiro de Software Independente (Self-employed, Contrato)",
         period: "Nov 2023 até o momento | Remoto",
         text:
-          "Projetos diretos por contrato para clientes no Brasil, cobrindo backend, frontend, Docker, CI/CD e operação em produção."
+          "Projetos diretos por contrato para clientes no Brasil e no exterior, cobrindo backend, frontend, Docker, CI/CD e operação em produção."
       },
       items: [
         {
@@ -590,6 +594,18 @@ export const content = {
           links: []
         },
         {
+          company: "Plataforma de Ensino K-12 (Cliente Internacional, Confidencial)",
+          period: "2024 · 2 MESES",
+          bullets: [
+            "Atuei no desenvolvimento de uma plataforma de ensino K-12 para um cliente internacional confidencial com React, Vite e Express.",
+            "Participei da versão inicial em Cloud Firestore e da reconstrução da plataforma com PostgreSQL para dar mais solidez à camada de dados.",
+            "Desenvolvi fluxos com IA para criar atividades e avaliações, gerar vídeos e áudios e montar quizzes adaptados às lacunas de aprendizado de cada estudante.",
+            "Implementei recursos de gamificação e controle parental para acompanhamento do progresso dos alunos."
+          ],
+          tags: ["React", "Express", "Vite", "Cloud Firestore", "PostgreSQL", "IA"],
+          links: []
+        },
+        {
           company: "Plataforma de Consulta de Dados (Cliente confidencial)",
           period: "NOV 2023 → SET 2024",
           bullets: [
@@ -607,7 +623,7 @@ export const content = {
     },
     stack: {
       heading: "Stack",
-      short: ["linguagens", "frameworks", "dados", "infra", "auth"],
+      short: ["linguagens", "frameworks", "dados", "infra", "apis & auth"],
       intro: "Com o que eu trabalho. Pra lista completa, digita `neofetch` no terminal lá em cima.",
       groups: [
         {
@@ -635,23 +651,56 @@ export const content = {
         },
         {
           name: "Dados & mensageria",
-          items: ["PostgreSQL", "Redis", "RabbitMQ", "BullMQ", "Prisma", "Drizzle ORM", "MySQL", "MongoDB", "SQLite"]
+          items: [
+            "PostgreSQL",
+            "Redis",
+            "RabbitMQ",
+            "BullMQ",
+            "Cloud Firestore",
+            "Prisma",
+            "Drizzle ORM",
+            "MySQL",
+            "MongoDB",
+            "SQLite"
+          ]
         },
         {
           name: "Infra & DevOps",
-          items: ["AWS (S3)", "Docker", "Linux (Arch)", "Git", "CI/CD", "GitHub Actions", "Proxmox", "Nginx", "MinIO"]
+          items: [
+            "AWS (S3)",
+            "Docker",
+            "Linux (Arch)",
+            "Git",
+            "CI/CD",
+            "GitHub Actions",
+            "Firebase",
+            "Proxmox",
+            "Nginx",
+            "MinIO"
+          ]
         },
         {
-          name: "Auth, pagamentos e práticas",
-          items:
-            ["REST APIs", "OIDC", "JWT", "2FA", "RBAC", "Stripe", "Pix", "Testes unitários e de integração", "Scrum"]
+          name: "APIs, auth, pagamentos e práticas",
+          items: [
+            "REST APIs",
+            "gRPC",
+            "Microsserviços",
+            "OIDC",
+            "JWT",
+            "2FA",
+            "RBAC",
+            "Stripe",
+            "Pix",
+            "Testes unitários e de integração",
+            "Scrum"
+          ]
         }
       ]
     },
     about: {
       heading: "Sobre",
       body:
-        "Nos últimos 3 anos, trabalhei de forma independente por contrato para clientes no Brasil, quase sempre como o único ou o principal desenvolvedor de cada produto. Meu trabalho cobre desde a modelagem de banco e APIs REST até interfaces web ou mobile, Docker, CI/CD e operação em produção. Nesse período, ajudei a reconstruir uma plataforma de consulta de dados que passou de 5.000 clientes e publiquei um app de comparação de preços na App Store e no Google Play. Minha base está em Node.js, TypeScript e PostgreSQL, com facilidade para trabalhar em outras stacks e inteiramente em inglês.",
+        "Nos últimos 3 anos, trabalhei de forma independente por contrato para clientes no Brasil e no exterior, quase sempre como o único ou o principal desenvolvedor de cada produto. Meu trabalho cobre desde a modelagem de banco e APIs REST até interfaces web ou mobile, Docker, CI/CD e operação em produção. Nesse período, ajudei a reconstruir uma plataforma de consulta de dados que passou de 5.000 clientes, publiquei um app de comparação de preços na App Store e no Google Play e atuei em uma plataforma de ensino K-12 com IA para um cliente internacional. Minha base está em Node.js, TypeScript e PostgreSQL, com facilidade para trabalhar em outras stacks e inteiramente em inglês.",
       facts: [
         { label: "Base", value: "Rio Grande do Sul, Brasil" },
         { label: "Formação", value: "Ciência da Computação, Universidade Regional Integrada (2024 - 2027)" },
@@ -816,12 +865,12 @@ export const content = {
           slug: "mitsy",
           category: "DISCORD · COMMUNITY",
           description:
-            "Discord community bot and Vue.js web dashboard that grew past 1,000 servers and earned official Discord verification. Built between 2020 and 2023, evolving from Java to TypeScript with a custom slash-command library and PostgreSQL.",
+            "Discord community bot and Vue.js web dashboard that grew past 1,000 servers and earned official Discord verification. Built between 2020 and 2023, evolving from Java to Node.js with gRPC services and finally TypeScript with a custom slash-command library and PostgreSQL.",
           caseStudy: {
             problem:
               "Discord communities needed a single bot covering moderation, per-server configuration, profiles, badges, fun features and virtual economy without juggling separate tools, paired with a web dashboard for easier setup.",
             approach:
-              "I built and iterated on the bot and its Vue.js dashboard over three years while collaborating with a community of over 100 people, more than 10 moderators, artists and another developer. As usage grew, I rewrote the stack to keep maintenance manageable.",
+              "I built and iterated on the bot and its Vue.js dashboard over three years while collaborating with a community of over 100 people, more than 10 moderators, artists and another developer. As the product grew, I evolved both the stack and the architecture, separating services with gRPC during the Node.js phase before moving to TypeScript and PostgreSQL.",
             decisions: [
               {
                 description:
@@ -831,12 +880,16 @@ export const content = {
               {
                 description:
                   "Migrated storage from MongoDB to PostgreSQL to organize server settings, profiles, badges and virtual economy data."
+              },
+              {
+                description:
+                  "During Mitsy's Node.js phase (2020 to 2023), split the project into four services (global API, Discord bot backend, image generator and a helper bot for Mitsy's support server), using gRPC for structured communication between the global API, the Discord bot and the image generator."
               }
             ],
             outcome:
               "Mitsy reached more than 1,000 Discord servers and earned official Discord verification. It started with 5 supporters on Catarse and later added a premium plan, before I shut it down in 2023 because funding no longer covered operating costs."
           },
-          stack: ["TypeScript", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
+          stack: ["TypeScript", "Node.js", "gRPC", "Eris", "Vue.js", "PostgreSQL", "Java", "Discord.js", "MongoDB"],
           links: [
             { label: "top.gg/bot/762476895202967563", url: "https://top.gg/bot/762476895202967563" },
             { label: "catarse.me/mitsy", url: "https://www.catarse.me/mitsy" }
@@ -1236,7 +1289,7 @@ export const content = {
         role: "Independent Software Engineer (Self-employed, Contract)",
         period: "Nov 2023 - Present | Remote",
         text:
-          "Direct contract projects for clients in Brazil, owning backend, frontend, Docker, CI/CD and production operations."
+          "Direct contract projects for clients in Brazil and abroad, owning backend, frontend, Docker, CI/CD and production operations."
       },
       items: [
         {
@@ -1292,6 +1345,18 @@ export const content = {
           links: []
         },
         {
+          company: "K-12 Learning Platform (International Client, Confidential)",
+          period: "2024 · 2 MONTHS",
+          bullets: [
+            "Worked on a K-12 learning platform for a confidential international client using React, Vite and Express.",
+            "Built on Cloud Firestore initially and later participated in rebuilding the platform with PostgreSQL for a more solid data layer.",
+            "Developed AI-assisted flows to write study activities and assessments, generate video and audio content, and build adaptive quizzes targeting each student's learning gaps.",
+            "Implemented gamification mechanics and parental controls allowing guardians to follow student progress."
+          ],
+          tags: ["React", "Express", "Vite", "Cloud Firestore", "PostgreSQL", "AI"],
+          links: []
+        },
+        {
           company: "Data Search Platform (Confidential Client)",
           period: "NOV 2023 → SEP 2024",
           bullets: [
@@ -1309,7 +1374,7 @@ export const content = {
     },
     stack: {
       heading: "Stack",
-      short: ["languages", "frameworks", "data", "infra", "auth"],
+      short: ["languages", "frameworks", "data", "infra", "apis & auth"],
       intro: "What I work with. For the full list, type `neofetch` in the terminal above.",
       groups: [
         {
@@ -1337,22 +1402,56 @@ export const content = {
         },
         {
           name: "Data & messaging",
-          items: ["PostgreSQL", "Redis", "RabbitMQ", "BullMQ", "Prisma", "Drizzle ORM", "MySQL", "MongoDB", "SQLite"]
+          items: [
+            "PostgreSQL",
+            "Redis",
+            "RabbitMQ",
+            "BullMQ",
+            "Cloud Firestore",
+            "Prisma",
+            "Drizzle ORM",
+            "MySQL",
+            "MongoDB",
+            "SQLite"
+          ]
         },
         {
           name: "Infra & DevOps",
-          items: ["AWS (S3)", "Docker", "Linux (Arch)", "Git", "CI/CD", "GitHub Actions", "Proxmox", "Nginx", "MinIO"]
+          items: [
+            "AWS (S3)",
+            "Docker",
+            "Linux (Arch)",
+            "Git",
+            "CI/CD",
+            "GitHub Actions",
+            "Firebase",
+            "Proxmox",
+            "Nginx",
+            "MinIO"
+          ]
         },
         {
-          name: "Auth, payments & practices",
-          items: ["REST APIs", "OIDC", "JWT", "2FA", "RBAC", "Stripe", "Pix", "Unit & integration testing", "Scrum"]
+          name: "APIs, auth, payments & practices",
+          items: [
+            "REST APIs",
+            "gRPC",
+            "Microservices",
+            "OIDC",
+            "JWT",
+            "2FA",
+            "RBAC",
+            "Stripe",
+            "Pix",
+            "Unit & integration testing",
+            "Scrum"
+          ]
         }
       ]
     },
     about: {
       heading: "About",
       body:
-        "I've spent the past 3 years working independently under contract for clients in Brazil, usually as the sole or main developer on each product. My day-to-day work runs from database design and REST APIs to web or mobile interfaces, Docker, CI/CD and production operations. Along the way, I helped rebuild a data search platform that grew past 5,000 customers and shipped a price-comparison app to the App Store and Google Play. Node.js, TypeScript and PostgreSQL are my main tools, and I'm comfortable picking up other stacks and working fully in English.",
+        "I've spent the past 3 years working independently under contract for clients in Brazil and abroad, usually as the sole or main developer on each product. My day-to-day work runs from database design and REST APIs to web or mobile interfaces, Docker, CI/CD and production operations. Along the way, I helped rebuild a data search platform that grew past 5,000 customers, shipped a price-comparison app to the App Store and Google Play, and worked on an AI-assisted K-12 learning platform for an international client. Node.js, TypeScript and PostgreSQL are my main tools, and I'm comfortable picking up other stacks and working fully in English.",
       facts: [
         { label: "Base", value: "Rio Grande do Sul, Brazil" },
         { label: "Education", value: "B.S. in Computer Science, Universidade Regional Integrada (2024 - 2027)" },

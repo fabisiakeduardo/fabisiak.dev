@@ -164,6 +164,36 @@ export function TechIcon({ name, className = "h-3.5 w-3.5" }) {
     );
   }
 
+  // Firebase / Cloud Firestore
+  if (key === "firebase" || key.includes("firestore")) {
+    return (
+      <svg viewBox="0 0 24 24" className={base} fill="none" aria-hidden="true">
+        <path d="M5.5 17.5 8 4.5l4.2 7.2 3.3-3.2 3 9-6.5 3.6-6.5-3.6Z" stroke="#ffb454" strokeWidth="1.55" fill="#ffb454" fillOpacity="0.14" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  // gRPC / Microservices
+  if (key === "grpc" || key === "microservices" || key === "microsservios") {
+    return (
+      <svg viewBox="0 0 24 24" className={base} fill="none" aria-hidden="true">
+        <rect x="3.5" y="4.5" width="6.5" height="6.5" rx="1.5" stroke="#7dd3fc" strokeWidth="1.5" fill="#7dd3fc" fillOpacity="0.12" />
+        <rect x="14" y="4.5" width="6.5" height="6.5" rx="1.5" stroke="#7dd3fc" strokeWidth="1.5" fill="#7dd3fc" fillOpacity="0.12" />
+        <rect x="8.75" y="14" width="6.5" height="6.5" rx="1.5" stroke="#ffb454" strokeWidth="1.5" fill="#ffb454" fillOpacity="0.12" />
+        <path d="M10 7.75h4M6.75 11v3.5L8.75 16M17.25 11v3.5L15.25 16" stroke="white" strokeOpacity="0.6" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  // AI / IA
+  if (key === "ai" || key === "ia") {
+    return (
+      <svg viewBox="0 0 24 24" className={base} fill="none" aria-hidden="true">
+        <path d="M12 3.5 14 9.5l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" stroke="#c4b5fd" strokeWidth="1.55" fill="#c4b5fd" fillOpacity="0.14" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
   // MongoDB / MySQL / SQLite / MinIO
   if (key === "mongodb" || key === "mysql" || key === "sqlite" || key === "minio") {
     const col = key === "mongodb" ? "#4ade80" : key === "mysql" ? "#38bdf8" : key === "minio" ? "#fb7185" : "#93c5fd";

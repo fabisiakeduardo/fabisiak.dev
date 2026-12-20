@@ -1,13 +1,24 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useLang } from "./LangProvider";
-import { ArrowLeft } from "./Icons";
 
 export default function PostBody({ post }) {
   const { t, lang } = useLang();
   const meta = (lang === "en" && post.en) || post;
   const ptOnly = lang === "en" && !post.en;
+
+  useEffect(() => {
+    const expected = `${meta.title} · fabisiak.dev`;
+    const sync = () => {
+      if (document.title !== expected) document.title = expected;
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [meta.title]);
 
   return (
     <div className="px-6 pb-24 pt-28 md:px-10 md:pt-36">

@@ -207,7 +207,7 @@ export function Neofetch({ t, compact = false }) {
     return (
       <dl className="my-1 space-y-0.5 text-[12.5px]">
         {info.map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[11ch_minmax(0,1fr)] gap-x-3 leading-[1.6]">
+          <div key={label} className="grid grid-cols-[12ch_minmax(0,1fr)] gap-x-3 leading-[1.6]">
             <dt className="text-ember">{label}</dt>
             <dd className="break-words text-starlight/85">{value}</dd>
           </div>
@@ -236,7 +236,7 @@ export function Neofetch({ t, compact = false }) {
           {info.map(([label, value], idx) => (
             <div
               key={label}
-              className="neo-row grid grid-cols-[11ch_minmax(0,1fr)] gap-x-4 leading-[1.6]"
+              className="neo-row grid grid-cols-[12ch_minmax(0,1fr)] gap-x-4 leading-[1.6]"
               style={{ "--nd": `${100 + idx * 45}ms` }}
             >
               <dt className="text-ember">{label}</dt>
