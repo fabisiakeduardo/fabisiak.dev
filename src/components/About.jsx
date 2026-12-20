@@ -2,6 +2,7 @@
 
 import { useLang } from "./LangProvider";
 import { Cpu, Globe, GraduationCap, MapPin } from "./Icons";
+import SpacetimeContours from "./SpacetimeContours";
 
 const factIcons = [MapPin, GraduationCap, Globe, Cpu];
 
@@ -10,8 +11,17 @@ export default function About() {
   const { t } = useLang();
 
   return (
-    <section id="about" className="relative scroll-mt-20 py-16 md:py-24">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+    <section id="about" className="relative scroll-mt-20 overflow-hidden py-16 md:py-24">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_78%_30%,rgb(125_211_252/0.06)_0%,transparent_72%)]"
+        aria-hidden="true"
+      />
+      <SpacetimeContours
+        variant="top-right"
+        tone="ion"
+        className="absolute inset-x-0 top-0 h-[420px] w-full opacity-80"
+      />
+      <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="pt-8 md:pt-12">
           <div className="flex items-center justify-between">
             <h2 className="font-mono text-[12.5px] text-dust">

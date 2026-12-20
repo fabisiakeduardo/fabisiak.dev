@@ -3,16 +3,25 @@
 import { useLang } from "./LangProvider";
 import CopyEmail from "./CopyEmail";
 import { ArrowUpRight, GitHub, LinkedIn } from "./Icons";
+import SpacetimeContours from "./SpacetimeContours";
 
 export default function Footer() {
   const { t } = useLang();
+  const words = t.footer.heading.split(" ");
+  const lastWord = words.pop();
+  const headLead = words.join(" ");
 
   return (
     <footer id="contact" className="relative scroll-mt-20 overflow-hidden pb-10 pt-20 md:pt-28">
-      {/* Subtle breathing golden horizon arc echoing Gargantua's photon ring */}
+      {/* Subtle breathing golden horizon arc + flowing contours */}
       <div
-        className="horizon-arc pointer-events-none absolute inset-x-0 bottom-0 h-[56vh] bg-[radial-gradient(65%_72%_at_50%_104%,rgb(255_180_84/0.14)_0%,rgb(255_120_40/0.05)_36%,transparent_72%)]"
+        className="horizon-arc pointer-events-none absolute inset-x-0 bottom-0 h-[56vh] bg-[radial-gradient(65%_72%_at_50%_104%,rgb(255_180_84/0.15)_0%,rgb(255_120_40/0.05)_36%,transparent_72%)]"
         aria-hidden="true"
+      />
+      <SpacetimeContours
+        variant="top-right"
+        tone="ember"
+        className="absolute inset-x-0 top-0 h-[420px] w-full opacity-70"
       />
       <svg
         viewBox="0 0 1440 260"
@@ -38,7 +47,9 @@ export default function Footer() {
         <div className="reveal-line mb-20 h-px w-full bg-line" aria-hidden="true" />
 
         <h2 className="max-w-[20ch] text-[clamp(2.75rem,6.8vw,5.75rem)] leading-[0.98] tracking-[-0.04em] text-starlight">
-          <span className="dia">{t.footer.heading}</span>
+          <span className="dia">
+            {headLead} <span className="text-ember">{lastWord}</span>
+          </span>
         </h2>
         <p className="reveal mt-6 max-w-[50ch] text-lg leading-[1.58] text-moon" style={{ "--d": "80ms" }}>
           {t.footer.note}

@@ -6,10 +6,17 @@ import { useLang } from "./LangProvider";
 import { ArrowUpRight, GitHub } from "./Icons";
 import { TechIcon } from "./TechIcon";
 import ProjectVisual from "./ProjectVisual";
+import SpacetimeContours from "./SpacetimeContours";
 import { getProjectLinks } from "@/lib/projects";
 import { cx } from "@/lib/cx";
 
 const pad = (n) => String(n).padStart(2, "0");
+
+const actAtmosphere = [
+  "bg-[radial-gradient(52%_58%_at_72%_52%,rgb(255_180_84/0.11)_0%,rgb(125_211_252/0.03)_42%,transparent_72%)]",
+  "bg-[radial-gradient(52%_58%_at_72%_52%,rgb(125_211_252/0.12)_0%,rgb(99_102_241/0.04)_44%,transparent_72%)]",
+  "bg-[radial-gradient(52%_58%_at_72%_52%,rgb(255_180_84/0.09)_0%,rgb(125_211_252/0.07)_42%,transparent_72%)]",
+];
 
 // Featured projects as a scroll-driven reel: the stage pins and scrolling
 // transitions between acts. On small screens or with reduced motion, the same
@@ -250,7 +257,18 @@ export default function ProjectsReel() {
               aria-label={project.name}
               className="reel-act flex items-center px-6 pt-20 pb-20 md:px-10"
             >
-              <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+              {/* Per-act ambient depth pool + subtle spacetime contours */}
+              <div
+                className={cx("pointer-events-none absolute inset-0", actAtmosphere[i] ?? actAtmosphere[0])}
+                aria-hidden="true"
+              />
+              <SpacetimeContours
+                variant={i % 2 === 0 ? "top-right" : "bottom-left"}
+                tone={i === 1 ? "ion" : "ember"}
+                className="absolute inset-x-0 top-12 h-[500px] w-full opacity-75"
+              />
+
+              <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
                 <div className="min-w-0 text-left">
                   <p className="reel-stagger flex items-baseline gap-3 font-mono text-[12.5px] text-dust" style={{ "--rd": "0ms" }}>
                     <span className="font-pixel text-[20px] leading-none text-starlight">{pad(i + 1)}</span>

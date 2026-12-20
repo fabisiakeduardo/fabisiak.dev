@@ -147,7 +147,7 @@ export default function Nav() {
             <button
               type="button"
               onClick={() => ship.emit("shell:open")}
-              className="hidden h-8 items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 font-mono text-[11.5px] text-moon transition-[border-color,color] duration-150 hover:border-line-strong hover:text-starlight sm:inline-flex"
+              className="btn-lum hidden h-8 items-center gap-2 rounded-full px-3 font-mono text-[11.5px] transition-[border-color,color,box-shadow] duration-150 sm:inline-flex"
             >
               <TerminalIcon className="h-3 w-3 text-ember" />
               <kbd className="text-dust">/</kbd>

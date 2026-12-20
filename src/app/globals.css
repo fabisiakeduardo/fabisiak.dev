@@ -183,12 +183,35 @@
   }
 
   .btn-ghost {
-    @apply border border-line-strong bg-black/70 text-starlight;
+    @apply border border-line-strong bg-[#07070b]/90 text-starlight;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
   @media (hover: hover) {
     .btn-ghost:hover {
-      @apply border-starlight bg-starlight/10;
+      border-color: rgb(255 255 255 / 0.48);
+      background-color: #0d0e14;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.28),
+        0 0 26px -6px rgb(125 211 252 / 0.32);
+    }
+  }
+
+  /* Genesis-inspired luminous rim capsule button. */
+  .btn-lum {
+    @apply border border-white/25 bg-[#090a10] text-starlight;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 0 26px -6px rgb(125 211 252 / 0.28);
+  }
+
+  @media (hover: hover) {
+    .btn-lum:hover {
+      border-color: rgb(255 255 255 / 0.52);
+      background-color: #10121c;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.4),
+        0 0 32px -4px rgb(255 180 84 / 0.38);
     }
   }
 

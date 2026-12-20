@@ -90,7 +90,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => ship.emit("shell:open")}
-                className="btn btn-ghost gap-2 px-4 font-mono text-[13px]"
+                className="btn btn-lum gap-2 px-4 font-mono text-[13px]"
               >
                 <TerminalIcon className="h-3.5 w-3.5 text-ember" />
                 <span>shell</span>

@@ -3,23 +3,43 @@
 import Link from "next/link";
 import { useLang } from "./LangProvider";
 import { ArrowUpRight, CreditCardIcon, DatabaseIcon, KeyIcon, LockIcon, ShieldIcon } from "./Icons";
+import SpacetimeContours from "./SpacetimeContours";
 
 const shippedIcons = [KeyIcon, DatabaseIcon, CreditCardIcon, ShieldIcon];
 
-// Editorial security section with semantic engineering icons and minimal orbital telemetry.
+function splitHeading(text) {
+  const words = text.split(" ");
+  const cut = Math.max(1, Math.ceil(words.length / 2));
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+}
+
+// Editorial security section with two-tone display heading and subtle spacetime contours.
 export default function Security() {
   const { t } = useLang();
   const s = t.security;
+  const [headLead, headAccent] = splitHeading(s.heading);
 
   return (
-    <section id="security" className="relative scroll-mt-20 py-16 md:py-24">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+    <section id="security" className="relative scroll-mt-20 overflow-hidden py-16 md:py-24">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_55%_at_18%_45%,rgb(125_211_252/0.07)_0%,transparent_72%)]"
+        aria-hidden="true"
+      />
+      <SpacetimeContours
+        variant="bottom-left"
+        tone="ion"
+        className="absolute inset-x-0 bottom-0 h-[440px] w-full opacity-75"
+      />
+      <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="reveal-line h-px w-full bg-line" aria-hidden="true" />
 
         <div className="grid gap-12 pt-14 md:pt-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <h2 className="title">
-              <span className="dia">{s.heading}</span>
+              <span className="dia">
+                {headLead}
+                {headAccent && <span className="text-ion"> {headAccent}</span>}
+              </span>
             </h2>
             {s.intro && (
               <p className="reveal mt-5 max-w-[42ch] text-lg leading-[1.55] text-moon" style={{ "--d": "70ms" }}>
